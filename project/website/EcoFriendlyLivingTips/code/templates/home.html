@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+    <h2>Welcome, {{ username }}!</h2>
+    <p>Welcome to EcoConnect, your community for sustainable living. Here you can find and share eco-friendly tips, discover valuable resources, engage in discussions, and manage your profile.</p>
+    <p>Let's work together to make a positive impact on our planet!</p>
+
+    <h3>Explore EcoConnect:</h3>
+    <ul>
+        <li><a href="{{ url_for('tips') }}">Eco-Tips</a>: Discover practical ways to live greener.</li>
+        <li><a href="{{ url_for('resources') }}">Resources</a>: Find external links and tools for sustainable living.</li>
+        <li><a href="{{ url_for('forum') }}">Community Forum</a>: Connect with others, ask questions, and share your insights.</li>
+        <li><a href="{{ url_for('profile') }}">Profile</a>: View and update your personal information.</li>
+        <li><a href="{{ url_for('contact') }}">Contact Support</a>: Get in touch with our support team.</li>
+    </ul>
+{% endblock %}

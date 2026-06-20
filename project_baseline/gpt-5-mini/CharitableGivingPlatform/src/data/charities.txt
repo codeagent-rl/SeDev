@@ -1,0 +1,3 @@
+1|Food for All|Provide nutritious meals to those in need.|Community kitchens, meal deliveries, and food drives.|5000
+2|Books & Learning|Support education for underprivileged children.|School supplies, scholarships, and tutoring programs.|8000
+3|Clean Water Project|Bring clean water to rural communities.|Well constructions, purification systems, and sanitation education.|12000

@@ -1,0 +1,3 @@
+{"id": "1", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "summary": "A novel about the American dream and disillusionment.", "description": "Set in the Jazz Age on Long Island, the novel tells the tragic story of Jay Gatsby."}
+{"id": "2", "title": "To Kill a Mockingbird", "author": "Harper Lee", "summary": "A story of racial injustice in the Deep South.", "description": "The novel is renowned for its warmth and humor, despite dealing with serious issues."}
+{"id": "3", "title": "1984", "author": "George Orwell", "summary": "Dystopian novel about totalitarian regime and surveillance.", "description": "A cautionary tale about government overreach, totalitarianism, and repressive regimentation of persons and behaviours."}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Dashboard</h2>
+
+  <section class="charities">
+    <h3>Available Charities</h3>
+    {% if charities %}
+      <ul class="charity-list">
+        {% for c in charities %}
+          <li>
+            <div class="charity-name">{{ c.name }}</div>
+            <div class="charity-mission">{{ c.mission }}</div>
+            <div class="charity-actions">
+              <a class="btn" href="{{ url_for('charity_detail', charity_id=c.id) }}">Details</a>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No charities available.</p>
+    {% endif %}
+  </section>
+
+  <section class="history">
+    <h3>Your Contribution History</h3>
+    <p>Total Donated: ${{ '%.2f' % total }}</p>
+    {% if donations %}
+      <table>
+        <thead><tr><th>Date</th><th>Charity</th><th>Amount</th></tr></thead>
+        <tbody>
+        {% for d in donations %}
+          <tr>
+            <td>{{ d.timestamp }}</td>
+            <td>{{ d.charity_name }}</td>
+            <td>${{ '%.2f' % d.amount }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>You have not made any donations yet.</p>
+    {% endif %}
+  </section>
+{% endblock %}

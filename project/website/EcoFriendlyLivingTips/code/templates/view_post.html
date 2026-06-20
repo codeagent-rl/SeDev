@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+    <h2>{{ post.title }}</h2>
+    <p class="post-meta">By {{ post.author_username }} on {{ post.date }}</p>
+    <p>{{ post.content }}</p>
+
+    <div class="reply-section">
+        <h3>Replies ({{ post.replies | length }})</h3>
+        {% if post.replies %}
+            {% for reply in post.replies %}
+                <div class="reply-item">
+                    <p class="reply-meta"><strong>{{ reply.author_username }}</strong> on {{ reply.date }}</p>
+                    <p>{{ reply.content }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No replies yet. Be the first to respond!</p>
+        {% endif %}
+
+        <h3>Add a Reply</h3>
+        <form method="POST" action="{{ url_for('view_post', post_id=post.id) }}">
+            <label for="content">Your Reply:</label>
+            <textarea id="content" name="content" rows="5" required maxlength="500"></textarea>
+            <button type="submit">Submit Reply</button>
+        </form>
+    </div>
+    <a href="{{ url_for('forum') }}" class="back-link">Back to Forum</a>
+{% endblock %}

@@ -1,0 +1,3 @@
+Charity A,To help those in need.,Project Alpha: Providing food. Project Beta: Building shelters.
+Charity B,To protect the environment.,Project Green: Planting trees. Project Clean: Beach cleanups.
+Charity C,To promote education.,Project Learn: School supplies. Project Teach: Tutoring programs.

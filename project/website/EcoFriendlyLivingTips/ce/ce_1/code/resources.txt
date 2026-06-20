@@ -1,0 +1,4 @@
+r1a2b3c4-d5e6-7890-1234-567890abcdef|EPA Sustainable Living|https://www.epa.gov/recycle/sustainable-materials-management|Official EPA resources on recycling and sustainable materials management.|admin|2023-10-26 10:05:00
+r5f6e7d8-c9b0-1234-5678-90abcdef1234|National Geographic Green|https://www.nationalgeographic.com/environment/green-guide/|A guide to living a greener life from National Geographic.|eco_warrior|2023-10-26 11:40:00
+r9a8b7c6-d5e4-3210-fedc-ba9876543210|Zero Waste Home Blog|https://www.zerowastehome.com/blog/|Tips and inspiration for living a zero-waste lifestyle.|user1|2023-10-26 14:20:00
+753b3fd0-2c4e-4471-b1ca-9e47e2b39d00|New Resource|https://example.com|A new eco-friendly resource.|admin|2026-02-20 17:06:56

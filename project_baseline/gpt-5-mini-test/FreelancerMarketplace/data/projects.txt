@@ -1,0 +1,2 @@
+{"id": 1, "name": "Website Redesign", "description": "Redesign company website for better conversion.", "freelancer_id": 2, "owner_id": 1}
+{"id": 2, "name": "Data Pipeline", "description": "Build ETL pipeline for analytics.", "freelancer_id": 3, "owner_id": 2}{"id": 3, "name": "New Project", "description": "This is a test project.", "freelancer_id": 1, "owner_id": 1}

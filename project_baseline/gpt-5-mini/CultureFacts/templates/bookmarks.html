@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h2>Your Bookmarks</h2>
+
+  {% if facts %}
+    <ul class="facts">
+      {% for f in facts %}
+        <li>
+          <h4>{{ f.title }} <small class="meta">({{ f.culture_name }})</small></h4>
+          <p>{{ f.content }}</p>
+          <div class="fact-actions">
+            <form method="post" action="{{ url_for('bookmark_remove') }}">
+              <input type="hidden" name="fact_id" value="{{ f.id }}">
+              <input type="hidden" name="next" value="{{ url_for('bookmarks_page') }}">
+              <button type="submit" class="btn remove">Remove Bookmark</button>
+            </form>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>You have no bookmarks yet. Browse cultures and add your favorite facts.</p>
+  {% endif %}
+{% endblock %}

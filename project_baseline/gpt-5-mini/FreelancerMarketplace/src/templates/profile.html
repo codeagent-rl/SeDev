@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>个人资料管理</h2>
+  <form method="post" action="{{ url_for('profile') }}">
+    <label>用户名:
+      <input type="text" name="username" value="{{ user.username }}" required>
+    </label>
+    <label>邮箱:
+      <input type="email" name="email" value="{{ user.email }}">
+    </label>
+    <div class="actions">
+      <button type="submit">Update Profile</button>
+    </div>
+  </form>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h2>Explore Cultures</h2>
+
+  <form method="get" action="{{ url_for('dashboard') }}" class="search-form">
+    <input type="text" name="q" placeholder="Search cultures or facts..." value="{{ query }}">
+    <button type="submit">Search</button>
+    {% if query %}
+      <a class="clear" href="{{ url_for('dashboard') }}">Clear</a>
+    {% endif %}
+  </form>
+
+  {% if cultures %}
+    <ul class="culture-list">
+      {% for c in cultures %}
+        <li>
+          <h3><a href="{{ url_for('culture_detail', culture_id=c.id) }}">{{ c.name }}</a></h3>
+          <p>{{ c.summary }}</p>
+          <a class="view" href="{{ url_for('culture_detail', culture_id=c.id) }}">View facts →</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No cultures found.</p>
+  {% endif %}
+{% endblock %}

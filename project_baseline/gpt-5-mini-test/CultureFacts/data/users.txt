@@ -1,0 +1,3 @@
+{
+  "testuser": "scrypt:32768:8:1$2JhEqOUzfbOBEKHP$dab4affd455d8f20b825d386b2d6a0495ae6af602cbf0fbb1ab231bc160de39e27f7b9ffec54dd395c6d191c50853c2ef5580f3ccfef50468a24de5a979cde3c"
+}

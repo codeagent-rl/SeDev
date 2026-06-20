@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block title %}Search Tips{% endblock %}
+{% block content %}
+    <h2>Search Health Tips</h2>
+    <form action="{{ url_for('search') }}" method="get" class="search-form">
+        <input type="text" name="query" placeholder="Search by date (YYYY-MM-DD) or keyword..." value="{{ query or '' }}">
+        <button type="submit">Search</button>
+    </form>
+
+    {% if results %}
+        <h3>Search Results for "{{ query }}"</h3>
+        <div class="archive-list">
+            {% for tip in results %}
+                <div class="tip-entry">
+                    <strong>{{ tip.date.strftime('%Y-%m-%d') }}:</strong> {{ tip.tip }}
+                </div>
+            {% endfor %}
+        </div>
+    {% elif query %} {# Only show this if a query was made but no results #}
+        <p>No tips found matching "{{ query }}".</p>
+    {% endif %}
+{% endblock %}

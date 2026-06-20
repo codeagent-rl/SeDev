@@ -1,0 +1,3 @@
+alice|password1|Alice Smith
+bob|secret|Bob Lee
+charlie|1234|Charlie Chan

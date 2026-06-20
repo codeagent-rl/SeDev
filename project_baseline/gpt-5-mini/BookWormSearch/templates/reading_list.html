@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h2>我的阅读清单</h2>
+  {% if list %}
+    <ul class="book-list">
+      {% for book in list %}
+        <li>
+          <h4><a href="{{ url_for('book_details', book_id=book.id) }}">{{ book.title }}</a></h4>
+          <p class="meta">作者: {{ book.author }}</p>
+          <form method="post" action="{{ url_for('remove_book', book_id=book.id) }}">
+            <button type="submit">从清单移除</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>你的阅读清单为空。</p>
+  {% endif %}
+{% endblock %}

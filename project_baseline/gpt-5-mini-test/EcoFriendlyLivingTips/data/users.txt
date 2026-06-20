@@ -1,0 +1,8 @@
+[
+  {
+    "username": "new_user",
+    "password_hash": "00b9e6622317a2fb628d5514b866d4e7c52b5b149027825645ae3fd72827e84e",
+    "email": "new_user@example.com",
+    "created_at": "2026-02-19T15:49:36.288201"
+  }
+]

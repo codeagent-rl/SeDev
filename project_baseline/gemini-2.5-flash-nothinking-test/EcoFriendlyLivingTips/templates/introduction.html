@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Introduction{% endblock %}
+
+{% block content %}
+    <section class="page-section">
+        <h2>Introduction to Eco-Friendly Living</h2>
+        <p>Eco-friendly living, also known as sustainable living, is a lifestyle choice aimed at reducing an individual's or society's environmental impact. It involves making conscious decisions that help protect natural resources, minimize pollution, and preserve ecosystems for current and future generations.</p>
+
+        <h3>Why is it Important?</h3>
+        <ul>
+            <li><strong>Climate Change Mitigation:</strong> Reducing carbon footprint helps combat global warming.</li>
+            <li><strong>Resource Conservation:</strong> Less waste, more recycling, and mindful consumption save valuable natural resources.</li>
+            <li><strong>Pollution Reduction:</strong> Decreasing reliance on harmful chemicals and non-renewable energy sources leads to cleaner air and water.</li>
+            <li><strong>Biodiversity Protection:</strong> Sustainable practices help protect habitats and the myriad of species that inhabit them.</li>
+            <li><strong>Healthier Lifestyle:</strong> Often, eco-friendly choices lead to personal health benefits (e.g., eating fresh, local produce).</li>
+        </ul>
+
+        <h3>Key Principles:</h3>
+        <ol>
+            <li><strong>Reduce:</strong> Minimize consumption of goods, energy, and water.</li>
+            <li><strong>Reuse:</strong> Find new purposes for items instead of discarding them.</li>
+            <li><strong>Recycle:</strong> Properly sort and process materials for reuse in new products.</li>
+            <li><strong>Refuse:</strong> Say no to unnecessary items, especially single-use plastics.</li>
+            <li><strong>Rot (Compost):</strong> Turn organic waste into nutrient-rich soil.</li>
+        </ol>
+
+        <p>Adopting an eco-friendly lifestyle doesn't require drastic changes overnight. Even small, consistent efforts can collectively make a significant difference. This website aims to provide you with the tools, tips, and community support to embark on or continue your journey towards a more sustainable way of life.</p>
+
+        <div class="cta-buttons">
+            <a href="{{ url_for('tips') }}" class="btn">Discover Tips</a>
+            <a href="{{ url_for('resources') }}" class="btn">Explore Resources</a>
+        </div>
+    </section>
+{% endblock %}

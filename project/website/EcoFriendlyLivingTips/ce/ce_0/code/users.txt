@@ -1,0 +1,3 @@
+admin|admin123|updated_admin@example.com|Updated bio information.
+user1|user123|user1@example.com|A regular user interested in eco-friendly living.
+new_user|new_password|new_user@example.com|

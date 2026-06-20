@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Register</h2>
+  <form method="post" class="form">
+    <label>Username</label>
+    <input type="text" name="username" value="{{ username | default('') }}" required>
+    <label>Password</label>
+    <input type="password" name="password" required>
+    <div class="form-actions">
+      <button type="submit">Register</button>
+      <a class="button secondary" href="{{ url_for('login') }}">Back to Login</a>
+    </div>
+  </form>
+{% endblock %}

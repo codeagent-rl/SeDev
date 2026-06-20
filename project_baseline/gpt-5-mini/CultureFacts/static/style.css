@@ -1,0 +1,172 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f8f9fa;
+  color: #222;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  width: 90%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header {
+  background: #343a40;
+  color: #fff;
+  padding: 10px 0;
+}
+
+header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+header h1 a {
+  color: #fff;
+  text-decoration: none;
+}
+
+nav a {
+  color: #adb5bd;
+  margin-left: 12px;
+  text-decoration: none;
+}
+
+nav .user {
+  margin-right: 10px;
+  color: #ffc107;
+}
+
+main {
+  padding: 20px 0;
+  min-height: 60vh;
+}
+
+footer {
+  background: #e9ecef;
+  padding: 10px 0;
+  text-align: center;
+}
+
+form label {
+  display: block;
+  margin: 10px 0;
+}
+
+input[type="text"], input[type="password"] {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.actions {
+  margin-top: 10px;
+}
+
+button {
+  padding: 8px 12px;
+  background: #007bff;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+button.remove {
+  background: #dc3545;
+}
+
+button.add {
+  background: #28a745;
+}
+
+.link {
+  margin-left: 10px;
+  color: #007bff;
+  text-decoration: none;
+}
+
+.culture-list {
+  list-style: none;
+  padding: 0;
+}
+
+.culture-list li {
+  background: #fff;
+  border: 1px solid #e9ecef;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+}
+
+.culture-list h3 {
+  margin: 0 0 8px 0;
+}
+
+.culture-list .view {
+  display: inline-block;
+  margin-top: 8px;
+  text-decoration: none;
+  color: #007bff;
+}
+
+.search-form {
+  margin-bottom: 15px;
+}
+
+.search-form input[type="text"] {
+  width: calc(100% - 110px);
+  display: inline-block;
+}
+
+.search-form button, .search-form .clear {
+  display: inline-block;
+  vertical-align: top;
+  margin-left: 8px;
+}
+
+.facts {
+  list-style: none;
+  padding: 0;
+}
+
+.facts li {
+  background: #fff;
+  border: 1px solid #e9ecef;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+}
+
+.fact-actions {
+  margin-top: 8px;
+}
+
+.messages .msg {
+  padding: 8px;
+  margin-bottom: 8px;
+  border-radius: 4px;
+}
+
+.msg.success { background: #d4edda; color: #155724; }
+.msg.info { background: #d1ecf1; color: #0c5460; }
+.msg.warning { background: #fff3cd; color: #856404; }
+.msg.danger { background: #f8d7da; color: #721c24; }
+
+.summary {
+  font-style: italic;
+  color: #555;
+}
+
+.meta {
+  font-size: 0.85em;
+  color: #666;
+}

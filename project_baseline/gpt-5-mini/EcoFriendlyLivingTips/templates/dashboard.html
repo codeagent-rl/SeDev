@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>欢迎, {{ current_user }}！</h2>
+    <p>在这里你可以发现有益于环保生活方式的提示、资源，并参与社区讨论。</p>
+    <ul class="links">
+      <li><a href="{{ url_for('intro') }}">环保生活简介</a></li>
+      <li><a href="{{ url_for('tips') }}">查看/提交小贴士</a></li>
+      <li><a href="{{ url_for('resources') }}">查看/添加资源</a></li>
+      <li><a href="{{ url_for('forum') }}">社区论坛</a></li>
+      <li><a href="{{ url_for('profile') }}">查看/编辑个人资料</a></li>
+      <li><a href="{{ url_for('contact') }}">联系支持</a></li>
+    </ul>
+  </div>
+{% endblock %}

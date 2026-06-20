@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Search Results{% endblock %}
+
+{% block content %}
+    <h2>Freelancer Search Results</h2>
+    {% if query %}
+        <p>Showing results for: <strong>{{ query }}</strong></p>
+    {% else %}
+        <p>Showing all freelancers.</p>
+    {% endif %}
+
+    {% if freelancers %}
+        {% for freelancer in freelancers %}
+            <div class="freelancer-card">
+                <h3>{{ freelancer.name }}</h3>
+                <p><strong>Skill:</strong> {{ freelancer.skill }}</p>
+                <p><strong>Rate:</strong> ${{ freelancer.rate }}/hour</p>
+                <p><strong>Bio:</strong> {{ freelancer.bio }}</p>
+                <a href="{{ url_for('view_freelancer', freelancer_id=freelancer.id) }}"><button>View Freelancer Details</button></a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No freelancers found matching your search.</p>
+    {% endif %}
+    <p><a href="{{ url_for('home') }}">Back to Home</a></p>
+{% endblock %}

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story Creation - Digital Storytelling Platform</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            color: #333;
+            margin: 0;
+        }
+        .header .user-info {
+            font-weight: bold;
+        }
+        .header .user-info a {
+            margin-left: 15px;
+            color: #dc3545; /* Red for logout */
+            text-decoration: none;
+        }
+        .header .user-info a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .message {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border-color: #c3e6cb;
+        }
+        .message.danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-color: #f5c6cb;
+        }
+        .story-form-section {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+        input[type="text"],
+        textarea {
+            width: calc(100% - 22px); /* Account for padding and border */
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        textarea {
+            min-height: 200px;
+            resize: vertical;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .button.clear {
+            background-color: #6c757d;
+            margin-left: 10px;
+        }
+        .button.clear:hover {
+            background-color: #5a6268;
+        }
+
+        .user-stories-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .story-list {
+            list-style: none;
+            padding: 0;
+        }
+        .story-item {
+            background-color: #f9f9f9;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .story-item h3 {
+            margin: 0;
+            color: #007bff;
+            font-size: 1.2em;
+        }
+        .story-item p {
+            margin-top: 5px;
+            color: #666;
+            font-size: 0.9em;
+        }
+        .story-item .actions {
+            display: flex;
+            gap: 10px;
+        }
+        .story-item .actions button {
+            padding: 8px 12px;
+            font-size: 0.9em;
+            background-color: #28a745;
+        }
+        .story-item .actions button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Story Creation</h1>
+            <div class="user-info">
+                Logged in as: <span>{{ username }}</span>
+                <a href="{{ url_for('login') }}">Logout</a>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="message {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="story-form-section">
+            <h2>Create/Edit Story</h2>
+            <form id="storyForm" method="POST" action="{{ url_for('story_creation', username=username) }}">
+                <input type="hidden" id="story_id" name="story_id" value="">
+                <div class="form-group">
+                    <label for="title">Story Title:</label>
+                    <input type="text" id="title" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="content">Story Content:</label>
+                    <textarea id="content" name="content" required></textarea>
+                </div>
+                <button type="submit">Save Story</button>
+                <button type="button" class="button clear" onclick="clearForm()">New Story</button>
+            </form>
+        </div>
+
+        <div class="user-stories-section">
+            <h2>Your Stories</h2>
+            {% if user_stories %}
+                <ul class="story-list">
+                    {% for story in user_stories %}
+                        <li class="story-item">
+                            <div>
+                                <h3>{{ story.title }}</h3>
+                                <p>{{ story.content|truncate(150) }}</p>
+                            </div>
+                            <div class="actions">
+                                <button onclick="editStory({{ story.id }}, '{{ story.title|e }}', '{{ story.content|e }}')">Edit</button>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>You haven't created any stories yet. Start writing above!</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        function editStory(id, title, content) {
+            document.getElementById('story_id').value = id;
+            document.getElementById('title').value = title;
+            document.getElementById('content').value = content;
+            document.querySelector('html, body').scrollTop = 0; // Scroll to top to see form
+        }
+
+        function clearForm() {
+            document.getElementById('story_id').value = '';
+            document.getElementById('title').value = '';
+            document.getElementById('content').value = '';
+            document.getElementById('title').focus();
+        }
+    </script>
+</body>
+</html>

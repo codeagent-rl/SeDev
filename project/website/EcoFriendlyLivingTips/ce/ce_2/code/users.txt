@@ -1,0 +1,3 @@
+admin|admin123|admin@example.com|I am the administrator of EcoConnect.
+user1|user123|user1@example.com|Passionate about sustainable living and sharing tips.
+eco_warrior|greenpass|eco@example.com|Fighting for a greener planet, one step at a time.

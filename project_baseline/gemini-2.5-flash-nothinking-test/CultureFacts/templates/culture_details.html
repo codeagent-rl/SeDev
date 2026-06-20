@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ culture.name }} Details{% endblock %}
+
+{% block content %}
+    <h2>{{ culture.name }}</h2>
+
+    {% if request.args.get('message') %}
+        <p class="success">{{ request.args.get('message') }}</p>
+    {% endif %}
+
+    <div class="culture-details">
+        <img src="{{ culture.thumbnail }}" alt="{{ culture.name }}" class="culture-detail-image">
+        
+        <p><strong>Description:</strong> {{ culture.description }}</p>
+        <p><strong>History:</strong> {{ culture.history }}</p>
+        <p><strong>Traditions:</strong> {{ culture.traditions }}</p>
+        <p><strong>Unique Aspects:</strong> {{ culture.unique_aspects }}</p>
+
+        <h3>Interesting Facts:</h3>
+        <ul>
+            {% for fact in culture.facts %}
+                <li>{{ fact }}</li>
+            {% endfor %}
+        </ul>
+
+        <div class="bookmark-actions">
+            {% if is_bookmarked %}
+                <form method="POST" action="{{ url_for('unbookmark_culture', culture_id=culture.id) }}">
+                    <button type="submit" class="btn btn-danger">Unbookmark</button>
+                </form>
+            {% else %}
+                <form method="POST" action="{{ url_for('bookmark_culture', culture_id=culture.id) }}">
+                    <button type="submit" class="btn btn-primary">Bookmark</button>
+                </form>
+            {% endif %}
+        </div>
+        <p><a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a></p>
+    </div>
+{% endblock %}

@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "name": "Japan",
+    "short": "Land of the Rising Sun",
+    "description": "Japan is an island country in East Asia known for its mix of traditional and modern culture.",
+    "history": "Japan has a long history from the Jomon period through samurai eras to modern industrialization.",
+    "traditions": "Tea ceremony (chanoyu), kimono wearing, hanami (cherry blossom viewing).",
+    "unique_aspects": "Shinto and Buddhist influences, etiquette and seasonal festivals.",
+    "facts": [
+      "Japanese bowing is an important part of greeting and etiquette.",
+      "Sushi originated as a method of preserving fish with fermented rice.",
+      "Japan has more than 6,800 islands, but the main ones are Honshu, Hokkaido, Kyushu and Shikoku."
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Mexico",
+    "short": "Land of Diversity",
+    "description": "Mexico is a country in the southern portion of North America with rich cultural heritage.",
+    "history": "Home to ancient civilizations like the Maya and Aztec, later influenced by Spanish colonialism.",
+    "traditions": "Dia de los Muertos, vibrant folk dances, and mariachi music.",
+    "unique_aspects": "Fusion cuisine blending Indigenous and Spanish influences.",
+    "facts": [
+      "Mexico introduced chocolate and corn (maize) to the world.",
+      "Day of the Dead is a celebration of ancestors and isn't meant to be morbid.",
+      "Mexican cuisine is recognized by UNESCO as an Intangible Cultural Heritage."
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Ghana",
+    "short": "Gateway to West Africa",
+    "description": "Ghana is a West African nation with diverse ethnic groups and deep cultural traditions.",
+    "history": "Known for ancient kingdoms and later as a vital region in trans-Saharan trade.",
+    "traditions": "Kente cloth weaving, drumming and dance ceremonies.",
+    "unique_aspects": "Strong traditions of storytelling and folklore.",
+    "facts": [
+      "Kente cloth is highly symbolic; colors and patterns convey meaning.",
+      "Ghana has a rich oral history tradition with storytellers known as 'griots'.",
+      "Community festivals often involve elaborate rites, food and music."
+    ]
+  }
+]

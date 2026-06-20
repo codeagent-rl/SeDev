@@ -1,0 +1,3 @@
+tip1|user1|Reduce Plastic Use|Carry reusable bags, water bottles, and coffee cups to minimize single-use plastic.
+tip2|admin|Save Energy at Home|Unplug electronics when not in use, switch to LED lighting, and optimize thermostat settings.
+b403b9c6-9921-4ba8-9292-c4e4c3cfcf4e|admin|New Eco Tip|Use reusable bags to reduce plastic waste.

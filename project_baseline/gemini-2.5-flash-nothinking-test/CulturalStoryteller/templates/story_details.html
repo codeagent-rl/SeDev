@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}{{ story.title }}{% endblock %}
+
+{% block content %}
+    <h2>{{ story.title }}</h2>
+    <p><strong>Culture:</strong> {{ story.culture }}</p>
+    <p><strong>Category:</strong> {{ story.category }}</p>
+    <div class="story-content" style="background-color: #f9f9f9; padding: 20px; border-radius: 8px; line-height: 1.6;">
+        <p>{{ story.content }}</p>
+    </div>
+
+    <div style="margin-top: 20px;">
+        {% if is_bookmarked %}
+            <form action="{{ url_for('remove_from_bookmarks', story_id=story.id) }}" method="post" style="display: inline;">
+                <button type="submit" class="btn" style="background-color: #f44336;">Remove from Bookmarks</button>
+            </form>
+        {% else %}
+            <form action="{{ url_for('add_to_bookmarks', story_id=story.id) }}" method="post" style="display: inline;">
+                <button type="submit" class="btn">Add to Bookmarks</button>
+            </form>
+        {% endif %}
+        <a href="{{ url_for('dashboard') }}" class="btn" style="margin-left: 10px; background-color: #6c757d;">Back to Dashboard</a>
+    </div>
+{% endblock %}

@@ -1,0 +1,4 @@
+admin|admin123|updated_admin@example.com|Updated bio information.
+user1|user123|user1@example.com|Passionate about sustainable living and sharing tips.
+eco_warrior|greenlife|eco@example.com|Dedicated to reducing my carbon footprint.
+new_user|new_password|new_user@example.com|

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <h2>Welcome to the Cultural Storyteller Dashboard, {{ username }}!</h2>
+    <p>Explore stories from various cultures below.</p>
+
+    <div style="margin-bottom: 20px; background-color: #eee; padding: 15px; border-radius: 5px;">
+        <h3>Search and Filter Stories</h3>
+        <form action="{{ url_for('dashboard') }}" method="get" style="display: flex; gap: 10px; align-items: flex-end;">
+            <div class="form-group" style="flex-grow: 1; margin-bottom: 0;">
+                <label for="search">Keywords:</label>
+                <input type="text" id="search" name="search" value="{{ search_query }}" placeholder="Search by title or content">
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+                <label for="culture">Culture:</label>
+                <select id="culture" name="culture">
+                    <option value="">All Cultures</option>
+                    {% for culture in cultures %}
+                        <option value="{{ culture }}" {% if culture == selected_culture %}selected{% endif %}>{{ culture }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+                <label for="category">Category:</label>
+                <select id="category" name="category">
+                    <option value="">All Categories</option>
+                    {% for category in categories %}
+                        <option value="{{ category }}" {% if category == selected_category %}selected{% endif %}>{{ category }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn">Apply Filters</button>
+            <a href="{{ url_for('dashboard') }}" class="btn" style="background-color: #f44336;">Reset Filters</a>
+        </form>
+    </div>
+
+    <div class="story-list">
+        {% if stories %}
+            {% for story in stories %}
+                <div class="story-card" style="background-color: #fff; padding: 15px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                    <h3><a href="{{ url_for('story_details', story_id=story.id) }}" style="text-decoration: none; color: #333;">{{ story.title }}</a></h3>
+                    <p><strong>Culture:</strong> {{ story.culture }}</p>
+                    <p><strong>Category:</strong> {{ story.category }}</p>
+                    <p>{{ story.content[:150] }}...</p>
+                    <a href="{{ url_for('story_details', story_id=story.id) }}" class="btn">Read More</a>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No stories found matching your criteria.</p>
+        {% endif %}
+    </div>
+{% endblock %}

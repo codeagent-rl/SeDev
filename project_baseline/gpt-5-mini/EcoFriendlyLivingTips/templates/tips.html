@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h2>Eco-Friendly Tips</h2>
+  <section class="submit">
+    <h3>Share a Tip</h3>
+    <form method="post" action="{{ url_for('tips') }}">
+      <label>Title</label>
+      <input type="text" name="title" required>
+      <label>Content</label>
+      <textarea name="content" rows="4" required></textarea>
+      <button type="submit">Submit Tip</button>
+    </form>
+  </section>
+  <section class="list">
+    <h3>All Tips</h3>
+    {% if tips %}
+      {% for tip in tips|reverse %}
+        <div class="tip">
+          <h4>{{ tip.title }}</h4>
+          <p>{{ tip.content }}</p>
+          <div class="meta">By {{ tip.author }} at {{ tip.timestamp }}</div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No tips yet. Be the first to share!</p>
+    {% endif %}
+  </section>
+{% endblock %}

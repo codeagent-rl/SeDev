@@ -1,0 +1,3 @@
+topic_id|title|author|content
+1|Introduction to Sustainable Gardening|admin|Welcome to the forum! Let's discuss sustainable gardening practices.
+2|Tips for Reducing Water Consumption|user1|I'm looking for effective ways to reduce water usage at home. Any ideas?

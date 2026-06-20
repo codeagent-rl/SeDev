@@ -1,0 +1,4 @@
+Red Cross,Providing disaster relief and humanitarian aid worldwide.,Emergency Response,Health Services,Disaster Preparedness
+UNICEF,Working for the rights and well-being of every child.,Child Protection,Education,Health
+Doctors Without Borders,Providing humanitarian medical care in conflict zones and countries affected by endemic diseases.,Emergency Medical Care,Epidemic Response,Maternal and Child Health
+Greenpeace,Campaigning for a green and peaceful future.,Climate Change,Ocean Protection,Deforestation

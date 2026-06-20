@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Daily Health Tip{% endblock %}
+
+{% block content %}
+<h2>Daily Health Tip</h2>
+{% if tip %}
+    <div class="tip-card">
+        <h3>{{ tip.date }}: {{ tip.title }}</h3>
+        <p>{{ tip.content }}</p>
+    </div>
+
+    <div class="tip-navigation">
+        {% if not is_first_tip %}
+            <a href="{{ url_for('view_specific_tip', index=current_index - 1) }}">Previous Tip</a>
+        {% else %}
+            <a href="#" class="disabled">Previous Tip</a>
+        {% endif %}
+
+        {% if not is_last_tip %}
+            <a href="{{ url_for('view_specific_tip', index=current_index + 1) }}">Next Tip</a>
+        {% else %}
+            <a href="#" class="disabled">Next Tip</a>
+        {% endif %}
+    </div>
+{% else %}
+    <p>{{ message }}</p>
+{% endif %}
+{% endblock %}

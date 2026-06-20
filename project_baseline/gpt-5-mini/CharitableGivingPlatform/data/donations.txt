@@ -1,0 +1,1 @@
+{"id": "d1", "username": "alice", "charity_id": "c1", "amount": 50.0, "timestamp": "2024-01-01T12:00:00"}

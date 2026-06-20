@@ -1,0 +1,4 @@
+title|content|author
+Reduce Plastic Usage|Start by using reusable bags and water bottles.|user1
+Save Energy at Home|Unplug electronics when not in use and switch to LED lighting.|user2
+Compost Food Scraps|Composting reduces landfill waste and enriches your garden.|admin

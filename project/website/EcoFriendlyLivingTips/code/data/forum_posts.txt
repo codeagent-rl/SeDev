@@ -1,0 +1,5 @@
+post1-id-abc|Best ways to reduce water consumption?|I'm looking for practical tips to significantly reduce water usage in my household. Any ideas?|user1|2023-10-26 16:00:00
+REPLY|reply1-id-xyz|post1-id-abc|Fix leaky faucets and toilets immediately. Even small drips add up!|admin|2023-10-26 16:10:00
+REPLY|reply2-id-uvw|post1-id-abc|Take shorter showers and install low-flow showerheads. Also, collect rainwater for gardening.|eco_warrior|2023-10-26 16:25:00
+post2-id-def|Sustainable fashion brands recommendations?|I want to switch to more ethical and sustainable clothing. What brands do you recommend?|eco_warrior|2023-10-26 17:00:00
+REPLY|reply3-id-rst|post2-id-def|Look for brands that use organic cotton, recycled materials, or have fair trade certifications.|user1|2023-10-26 17:15:00

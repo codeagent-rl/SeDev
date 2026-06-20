@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Tips Archive{% endblock %}
+
+{% block content %}
+<h2>Tips Archive</h2>
+
+<div class="search-bar">
+    <form action="{{ url_for('search_tips') }}" method="GET">
+        <input type="text" name="query" placeholder="Search tips..." value="{{ search_query if search_query }}">
+        <input type="submit" value="Search">
+    </form>
+</div>
+
+{% if tips %}
+    {% for tip in tips %}
+        <div class="tip-card">
+            <h3><a href="{{ url_for('view_specific_tip', index=loop.revindex0) }}">{{ tip.date }}: {{ tip.title }}</a></h3>
+            <p>{{ tip.content[:150] }}... <a href="{{ url_for('view_specific_tip', index=loop.revindex0) }}">Read more</a></p>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No health tips found.</p>
+{% endif %}
+{% endblock %}

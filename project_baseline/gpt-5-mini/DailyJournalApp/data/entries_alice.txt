@@ -1,0 +1,2 @@
+{"id":1700000000001,"title":"Welcome to my journal","content":"This is Alice's first entry. Excited to start writing!", "date":"2023-08-01 09:00:00"}
+{"id":1700000000002,"title":"Thoughts on Python","content":"I love using Python for small projects. It's quick and readable.", "date":"2023-08-02 14:30:00"}

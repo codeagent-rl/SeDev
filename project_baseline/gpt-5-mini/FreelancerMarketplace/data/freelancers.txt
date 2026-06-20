@@ -1,0 +1,3 @@
+{"id": 1, "name": "John Doe", "bio": "Full-stack developer with 5 years of experience.", "skills": "Python, JavaScript, Flask"}
+{"id": 2, "name": "Jane Smith", "bio": "UI/UX designer specializing in web and mobile.", "skills": "Figma, Sketch, HTML/CSS"}
+{"id": 3, "name": "Mike Johnson", "bio": "Data scientist and machine learning engineer.", "skills": "Python, Pandas, Scikit-learn"}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+  <div class="dashboard-grid">
+    <aside class="sidebar card">
+      <h3>Search & Filters</h3>
+      <form method="get" action="{{ url_for('dashboard') }}">
+        <label>Keyword
+          <input type="text" name="q" value="{{ q }}">
+        </label>
+        <label>Culture
+          <select name="culture">
+            <option value="">All</option>
+            {% for c in cultures %}
+              <option value="{{ c }}" {% if request.args.get('culture') == c %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Category
+          <select name="category">
+            <option value="">All</option>
+            {% for cat in categories %}
+              <option value="{{ cat }}" {% if request.args.get('category') == cat %}selected{% endif %}>{{ cat }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <div class="actions">
+          <button type="submit">Apply</button>
+          <a class="link-btn" href="{{ url_for('dashboard') }}">Reset</a>
+        </div>
+      </form>
+    </aside>
+
+    <section class="main-area">
+      <h2>Stories</h2>
+      {% if stories %}
+        <div class="stories-list">
+          {% for s in stories %}
+            <article class="story card">
+              <h3><a href="{{ url_for('story_detail', story_id=s['id']) }}">{{ s['title'] }}</a></h3>
+              <p class="meta"><strong>Culture:</strong> {{ s['culture'] }} | <strong>Categories:</strong> {{ s['categories'] | join(', ') }}</p>
+              <p class="summary">{{ s['summary'] }}</p>
+              <div class="story-actions">
+                <a class="btn" href="{{ url_for('story_detail', story_id=s['id']) }}">Read more</a>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p>No stories match your search.</p>
+      {% endif %}
+    </section>
+  </div>
+{% endblock %}

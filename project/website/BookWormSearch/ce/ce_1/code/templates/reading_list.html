@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reading List - BookWorm Search</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+        .container { max-width: 800px; margin: 50px auto; padding: 20px; background: #fff; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #333; margin-bottom: 30px; }
+        .reading-list-entry { border-bottom: 1px solid #eee; padding: 15px 0; }
+        .reading-list-entry:last-child { border-bottom: none; }
+        .reading-list-entry h3 { margin: 0 0 5px 0; color: #007bff; }
+        .reading-list-entry p { margin: 0; color: #555; }
+        .back-link { display: block; margin-top: 30px; text-align: center; color: #007bff; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+        .message { padding: 10px; margin-bottom: 15px; border-radius: 4px; text-align: center; }
+        .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .info { background-color: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>My Reading List</h1>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="message {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if reading_list_books %}
+            {% for book in reading_list_books %}
+                <div class="reading-list-entry">
+                    <h3>{{ book.get_title() }}</h3>
+                    <p><strong>Author:</strong> {{ book.get_author() }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Your reading list is empty. Add some books from the <a href="{{ url_for('dashboard') }}">dashboard</a>!</p>
+        {% endif %}
+        <a href="{{ url_for('dashboard') }}" class="back-link">Back to Dashboard</a>
+    </div>
+</body>
+</html>

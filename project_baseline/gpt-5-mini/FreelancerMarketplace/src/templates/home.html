@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>欢迎，{{ username }}！</h2>
+
+  <section class="search">
+    <form method="get" action="{{ url_for('home') }}">
+      <input type="text" name="q" placeholder="搜索自由职业者姓名..." value="{{ query }}">
+      <button type="submit">搜索</button>
+    </form>
+  </section>
+
+  <section class="results">
+    <h3>搜索结果</h3>
+    {% if freelancers %}
+      <ul class="freelancer-list">
+        {% for f in freelancers %}
+          <li>
+            <strong>{{ f.name }}</strong> - {{ f.skills }}
+            <div class="small">邮箱: {{ f.email }}</div>
+            <div class="actions">
+              <a class="button" href="{{ url_for('freelancer_detail', fid=f.id) }}">View Freelancer Details</a>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>未找到匹配的自由职业者。</p>
+    {% endif %}
+  </section>
+
+  <section class="links">
+    <a class="button" href="{{ url_for('projects') }}">Manage All Projects</a>
+    <a class="button" href="{{ url_for('profile') }}">Manage Profile</a>
+  </section>
+{% endblock %}

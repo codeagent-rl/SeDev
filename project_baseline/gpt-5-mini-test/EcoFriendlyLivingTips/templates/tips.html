@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>环保小贴士</h2>
+    <form method="post" class="stacked-form">
+      <label>标题</label>
+      <input type="text" name="title" required>
+      <label>内容</label>
+      <textarea name="content" rows="4" required></textarea>
+      <button type="submit">提交小贴士</button>
+    </form>
+
+    <h3>社区小贴士</h3>
+    {% for tip in tips %}
+      <div class="post">
+        <h4>{{ tip.title }}</h4>
+        <p class="meta">作者：{{ tip.author }} • {{ tip.created_at }}</p>
+        <p>{{ tip.content }}</p>
+      </div>
+    {% else %}
+      <p>暂无小贴士，快来提交第一个吧！</p>
+    {% endfor %}
+  </div>
+{% endblock %}

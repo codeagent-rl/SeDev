@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}New Forum Post{% endblock %}
+
+{% block content %}
+    <h2>Create a New Forum Post</h2>
+    <form method="POST" action="{{ url_for('new_post') }}"> {# Corrected action URL #}
+        <label for="title">Post Title:</label> {# Changed label text #}
+        <input type="text" id="title" name="title" required maxlength="100">
+        <label for="content">Post Content:</label> {# Changed label text #}
+        <textarea id="content" name="content" rows="10" required maxlength="1000"></textarea>
+        <button type="submit">Create Post</button> {# Changed button text #}
+    </form>
+    <a href="{{ url_for('forum') }}" class="back-link">Back to Forum</a>
+{% endblock %}

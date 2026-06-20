@@ -1,0 +1,7 @@
+1|The Great Gatsby|F. Scott Fitzgerald|A classic novel depicting the Jazz Age.|The story of the mysteriously wealthy Jay Gatsby and his love for the beautiful Daisy Buchanan, a story of the American dream, materialism, and tragedy.
+2|1984|George Orwell|A dystopian social science fiction novel and cautionary tale.|The novel is set in a totalitarian society ruled by the Party, which persecutes individualism and independent thinking.
+3|To Kill a Mockingbird|Harper Lee|A novel about the serious issues of rape and racial inequality.|Set in the American South during the 1930s, it explores themes of justice, prejudice, and childhood innocence.
+4|Pride and Prejudice|Jane Austen|A romantic novel of manners written by Jane Austen.|It follows the main character Elizabeth Bennet as she deals with issues of manners, upbringing, morality, education, and marriage in the society of the landed gentry of the British Regency.
+5|The Catcher in the Rye|J.D. Salinger|A novel about teenage angst and alienation.|The story of Holden Caulfield, a troubled teenager struggling with identity and belonging.
+6|Moby Dick|Herman Melville|An epic tale of obsession and revenge.|Captain Ahab's relentless pursuit of the white whale, Moby Dick, explores themes of good versus evil, and man versus nature.
+7|The Great Adventure|John Doe|An exciting adventure story.|A thrilling tale of exploration and discovery in uncharted lands.

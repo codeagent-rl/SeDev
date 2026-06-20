@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>注册</h2>
+  <form method="post" action="{{ url_for('register') }}">
+    <label>用户名:
+      <input type="text" name="username" required>
+    </label>
+    <label>密码:
+      <input type="password" name="password" required>
+    </label>
+    <label>邮箱:
+      <input type="email" name="email">
+    </label>
+    <div class="actions">
+      <button type="submit">注册</button>
+      <a class="button" href="{{ url_for('login') }}">去登录</a>
+    </div>
+  </form>
+{% endblock %}

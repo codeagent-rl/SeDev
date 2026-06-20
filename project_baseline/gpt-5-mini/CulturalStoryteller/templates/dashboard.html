@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>故事集</h2>
+
+  <form method="get" action="{{ url_for('dashboard') }}" class="search-form">
+    <input type="text" name="q" placeholder="搜索关键词、标题或内容" value="{{ q }}">
+    <select name="culture">
+      <option value="">所有文化</option>
+      {% for c in cultures %}
+        <option value="{{ c }}" {% if c == culture %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+    <select name="category">
+      <option value="">所有类别</option>
+      {% for cat in categories %}
+        <option value="{{ cat }}" {% if cat == category %}selected{% endif %}>{{ cat }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">搜索</button>
+    <a href="{{ url_for('dashboard') }}" class="clear-link">清除</a>
+  </form>
+
+  {% if stories %}
+    <ul class="story-list">
+      {% for s in stories %}
+        <li>
+          <h3><a href="{{ url_for('story_detail', story_id=s.id) }}">{{ s.title }}</a></h3>
+          <p><strong>文化:</strong> {{ s.culture }} | <strong>类别:</strong> {{ s.categories | join(', ') }}</p>
+          <p>{{ s.summary }}</p>
+          <a href="{{ url_for('story_detail', story_id=s.id) }}">阅读全文 & 详情</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>未找到匹配的故事。</p>
+  {% endif %}
+{% endblock %}

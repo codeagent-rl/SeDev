@@ -1,0 +1,3 @@
+a1b2c3d4-e5f6-7g8h-9i0j-1k2l3m4n5o6p|EPA Green Living Guide|https://www.epa.gov/green-living|Official guide from the Environmental Protection Agency on how to live a greener lifestyle.|admin|2023-10-26 10:30:00
+b7c8d9e0-f1g2-3h4i-5j6k-7l8m9n0o1p2q|Zero Waste Home Blog|https://www.zerowastehome.com/blog/|A popular blog offering practical tips and inspiration for achieving a zero-waste lifestyle.|user1|2023-10-26 12:00:00
+c3d4e5f6-g7h8-9i0j-1k2l-3m4n5o6p7q8r|National Geographic Environment|https://www.nationalgeographic.com/environment/|News, articles, and stunning photography on environmental issues and conservation efforts worldwide.|eco_warrior|2023-10-26 15:00:00

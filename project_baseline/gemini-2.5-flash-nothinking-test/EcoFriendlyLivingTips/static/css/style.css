@@ -1,0 +1,298 @@
+/* General Body and Container */
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+    overflow: hidden;
+    padding: 0 20px;
+}
+
+/* Header */
+header {
+    background: #28a745; /* Eco-friendly green */
+    color: #fff;
+    padding-top: 20px;
+    min-height: 70px;
+    border-bottom: #1e7e34 3px solid;
+}
+
+header h1 {
+    float: left;
+    margin: 0;
+    padding: 0;
+}
+
+header nav {
+    float: right;
+    margin-top: 10px;
+}
+
+header ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+header li {
+    display: inline;
+    padding: 0 15px;
+}
+
+header a {
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 16px;
+}
+
+header a:hover {
+    color: #c8e6c9; /* Lighter green on hover */
+    font-weight: bold;
+}
+
+/* Main Content Area */
+main {
+    flex: 1; /* Allows main content to grow and push footer down */
+    padding: 20px 0;
+}
+
+.page-section, .auth-form, .hero, .quick-access,
+.tip-submission, .tip-list,
+.resource-submission, .resource-list,
+.forum-post-submission, .forum-posts-list,
+.profile-details, .profile-update-form, .profile-actions,
+.contact-form, .contact-info {
+    background: #fff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+h2, h3, h4 {
+    color: #28a745;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group input[type="email"],
+.form-group input[type="url"],
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box; /* Include padding in width */
+}
+
+.form-group textarea {
+    resize: vertical; /* Allow vertical resizing */
+}
+
+.btn {
+    display: inline-block;
+    background: #28a745;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.btn:hover {
+    background: #218838; /* Darker green on hover */
+}
+
+.btn-danger {
+    background: #dc3545;
+}
+
+.btn-danger:hover {
+    background: #c82333;
+}
+
+/* Flash Messages */
+.flash-messages {
+    margin-bottom: 20px;
+}
+
+.alert {
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.alert-info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+
+/* Specific Page Styles */
+
+/* Dashboard */
+.hero {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(to right, #e6ffe6, #c8e6c9); /* Light green gradient */
+    color: #333;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.hero h2 {
+    color: #28a745;
+    font-size: 2.5em;
+    margin-bottom: 15px;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.hero p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+.dashboard-links .btn {
+    margin: 0 10px;
+    min-width: 150px;
+}
+
+.quick-access ul {
+    list-style: none;
+    padding: 0;
+}
+
+.quick-access li {
+    margin-bottom: 10px;
+    padding: 8px 0;
+    border-bottom: 1px dotted #eee;
+}
+
+.quick-access li:last-child {
+    border-bottom: none;
+}
+
+.quick-access a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.quick-access a:hover {
+    text-decoration: underline;
+    color: #0056b3;
+}
+
+/* Tips & Resources List */
+.tip-item, .resource-item, .forum-post-item {
+    background: #f9f9f9;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-left: 5px solid #28a745;
+    border-radius: 5px;
+}
+
+.tip-item h4, .resource-item h4, .forum-post-item h4 {
+    margin-top: 0;
+    color: #333;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.resource-item a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.resource-item a:hover {
+    text-decoration: underline;
+}
+
+.tip-submission, .resource-submission, .forum-post-submission {
+    margin-bottom: 30px;
+    border: 1px solid #c8e6c9;
+    padding: 20px;
+    border-radius: 8px;
+    background-color: #e6ffe6; /* Lightest green for submission forms */
+}
+
+/* Footer */
+footer {
+    background: #333;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        width: 95%;
+    }
+
+    header h1,
+    header nav {
+        float: none;
+        text-align: center;
+    }
+
+    header nav ul {
+        padding-top: 10px;
+    }
+
+    header li {
+        display: block;
+        padding: 5px 0;
+    }
+
+    .hero h2 {
+        font-size: 2em;
+    }
+
+    .dashboard-links .btn {
+        display: block;
+        margin: 10px auto;
+        max-width: 80%;
+    }
+}

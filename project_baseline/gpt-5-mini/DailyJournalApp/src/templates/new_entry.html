@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h3>New Entry</h3>
+  <form method="post" action="{{ url_for('save') }}">
+    <label>Title
+      <input type="text" name="title" value="{{ title|default('') }}" required>
+    </label>
+    <label>Content
+      <textarea name="content">{{ content|default('') }}</textarea>
+    </label>
+    <div style="margin-top:12px;">
+      <button type="submit" class="btn">Save Entry</button>
+      <a href="{{ url_for('dashboard') }}" style="margin-left:12px;">Cancel</a>
+    </div>
+  </form>
+{% endblock %}

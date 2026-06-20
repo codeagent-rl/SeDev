@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Your Reminders</h2>
+  {% if reminders %}
+    <ul class="reminder-list">
+      {% for r in reminders %}
+        <li>
+          <a href="{{ url_for('event_detail', event_id=r.id) }}">{{ r.title }}</a>
+          <div class="meta">{{ r.date }} • {{ r.location }} • {{ r.category }}</div>
+          <form method="post" style="display:inline;">
+            <input type="hidden" name="remove_id" value="{{ r.id }}">
+            <button type="submit" class="button small">Remove</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>You have no reminders.</p>
+  {% endif %}
+  <p><a href="{{ url_for('dashboard') }}" class="button secondary">Back to Dashboard</a></p>
+{% endblock %}

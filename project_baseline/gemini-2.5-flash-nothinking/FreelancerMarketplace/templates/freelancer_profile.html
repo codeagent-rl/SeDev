@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Freelancer Profile{% endblock %}
+
+{% block content %}
+    <h2>Freelancer Profile: {{ freelancer.name }}</h2>
+    <p><strong>Skill:</strong> {{ freelancer.skill }}</p>
+    <p><strong>Rate:</strong> ${{ freelancer.rate }}/hour</p>
+    <p><strong>Bio:</strong> {{ freelancer.bio }}</p>
+    
+    <p><a href="{{ url_for('search_freelancers') }}"><button>Back to Search Results</button></a></p>
+{% endblock %}

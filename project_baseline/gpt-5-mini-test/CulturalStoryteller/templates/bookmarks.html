@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Bookmarks{% endblock %}
+{% block content %}
+  <div class="card">
+    <h2>Your Bookmarks</h2>
+    {% if stories %}
+      <div class="stories-list">
+        {% for s in stories %}
+          <article class="story card">
+            <h3><a href="{{ url_for('story_detail', story_id=s['id']) }}">{{ s['title'] }}</a></h3>
+            <p class="meta"><strong>Culture:</strong> {{ s['culture'] }} | <strong>Categories:</strong> {{ s['categories'] | join(', ') }}</p>
+            <p class="summary">{{ s['summary'] }}</p>
+            <div class="story-actions">
+              <a class="btn" href="{{ url_for('story_detail', story_id=s['id']) }}">Read</a>
+              <form method="post" action="{{ url_for('remove_bookmark', story_id=s['id']) }}" style="display:inline;">
+                <button type="submit" class="btn btn-warning">Remove</button>
+              </form>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>You have no bookmarks yet. Browse stories on the <a href="{{ url_for('dashboard') }}">Dashboard</a>.</p>
+    {% endif %}
+  </div>
+{% endblock %}

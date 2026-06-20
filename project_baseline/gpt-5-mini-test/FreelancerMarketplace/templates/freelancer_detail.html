@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Freelancer Details{% endblock %}
+{% block content %}
+  <h2>Freelancer Profile</h2>
+  <div class="profile">
+    <h3>{{ freelancer.name }}</h3>
+    <p><strong>Bio:</strong> {{ freelancer.bio }}</p>
+    <p><strong>Skills:</strong> {{ freelancer.skills }}</p>
+  </div>
+  <div class="actions">
+    <a class="button" href="{{ url_for('projects') }}">Manage All Projects</a>
+    <a class="button" href="{{ url_for('home') }}">Back to Home</a>
+  </div>
+{% endblock %}

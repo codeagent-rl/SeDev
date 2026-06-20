@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Add Resource{% endblock %}
+
+{% block content %}
+    <h2>Add a New External Resource</h2>
+    <form method="POST" action="{{ url_for('add_resource') }}">
+        <label for="title">Title:</label>
+        <input type="text" id="title" name="title" required maxlength="100">
+        <label for="url">URL:</label>
+        <input type="url" id="url" name="url" required>
+        <label for="description">Description:</label>
+        <textarea id="description" name="description" rows="5" required maxlength="500"></textarea>
+        <button type="submit">Add Resource</button>
+    </form>
+    <a href="{{ url_for('resources') }}" class="back-link">Back to Resources</a>
+{% endblock %}

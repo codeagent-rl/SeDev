@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="container">
+    <h2>Your Reminders</h2>
+    {% if reminders %}
+      <ul class="events">
+        {% for item in reminders %}
+          <li>
+            <div class="left">
+              <strong>{{ item.event.title }}</strong>
+              <div class="meta">{{ item.event.date }} | {{ item.event.location }} | {{ item.event.category }}</div>
+              <p>{{ item.event.summary }}</p>
+            </div>
+            <div class="right">
+              <form method="post" action="{{ url_for('remove_reminder_route', event_id=item.event.id) }}">
+                <button type="submit">Remove</button>
+              </form>
+              <a class="btn" href="{{ url_for('event_detail', event_id=item.event.id) }}">View</a>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>You have no reminders yet. Browse events to set reminders.</p>
+    {% endif %}
+  </div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="container">
+    <h2>{{ event.title }}</h2>
+    <div class="meta">{{ event.date }} | {{ event.location }} | {{ event.category }}</div>
+    <p><strong>Summary:</strong> {{ event.summary }}</p>
+    <p><strong>Details:</strong> {{ event.details }}</p>
+
+    <form method="post" action="{{ url_for('set_reminder', event_id=event.id) }}">
+      {% if has_reminder %}
+        <button type="submit" disabled>Reminder Set</button>
+      {% else %}
+        <button type="submit">Set Reminder</button>
+      {% endif %}
+      <a class="btn" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </form>
+  </div>
+{% endblock %}

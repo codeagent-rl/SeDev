@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h2>Welcome to EcoFriendlyLivingTips, {{ username }}!</h2>
+        <p>Your hub for adopting a greener lifestyle. Explore tips, resources, and connect with our community.</p>
+        <div class="dashboard-links">
+            <a href="{{ url_for('tips') }}" class="btn">Explore Tips</a>
+            <a href="{{ url_for('resources') }}" class="btn">Find Resources</a>
+            <a href="{{ url_for('forum') }}" class="btn">Join Forum</a>
+        </div>
+    </section>
+
+    <section class="quick-access">
+        <h3>Quick Access</h3>
+        <ul>
+            <li><a href="{{ url_for('introduction') }}">Introduction to Eco-Friendly Living</a></li>
+            <li><a href="{{ url_for('tips') }}">View Eco-Friendly Tips</a></li>
+            <li><a href="{{ url_for('resources') }}">Browse External Resources</a></li>
+            <li><a href="{{ url_for('forum') }}">Community Forum</a></li>
+            <li><a href="{{ url_for('profile') }}">Your Profile</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact Support</a></li>
+        </ul>
+    </section>
+{% endblock %}

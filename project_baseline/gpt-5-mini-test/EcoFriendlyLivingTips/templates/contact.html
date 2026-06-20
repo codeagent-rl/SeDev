@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>联系支持</h2>
+    <form method="post" class="stacked-form">
+      <label>主题</label>
+      <input type="text" name="subject" required>
+      <label>内容</label>
+      <textarea name="message" rows="4" required></textarea>
+      <button type="submit">发送给支持团队</button>
+    </form>
+    <p>我们会尽快回复您提交的请求。</p>
+  </div>
+{% endblock %}

@@ -1,0 +1,3 @@
+{"id": 1, "name": "Alice Smith", "skill": "Web Development", "rate": 50, "bio": "Experienced full-stack developer."}
+{"id": 2, "name": "Bob Johnson", "skill": "Graphic Design", "rate": 45, "bio": "Creative graphic designer with a passion for branding."}
+{"id": 3, "name": "Charlie Brown", "skill": "Content Writing", "rate": 30, "bio": "Professional content writer for blogs and websites."}

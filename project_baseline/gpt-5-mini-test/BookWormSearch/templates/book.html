@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>{{ book.title }}</h2>
+  <p class="meta">By {{ book.author }}</p>
+  <p class="description">{{ book.description }}</p>
+  <p class="summary"><strong>Summary:</strong> {{ book.summary }}</p>
+
+  <form method="post" action="{{ url_for('add_book', book_id=book.id) }}">
+    {% if in_list %}
+      <button type="button" disabled>Already in Reading List</button>
+    {% else %}
+      <button type="submit">Add to Reading List</button>
+    {% endif %}
+    <a class="button" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+  </form>
+{% endblock %}

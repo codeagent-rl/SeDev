@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Feedback for: {{ tip.title }}</h2>
+  <div class="meta">Date: {{ tip.date }} | Tip ID: {{ tip.id }}</div>
+  <p class="content">{{ tip.content }}</p>
+
+  <form method="post" action="{{ url_for('feedback', tip_id=tip.id) }}">
+    <label>Your feedback
+      <textarea name="comment" rows="4" required></textarea>
+    </label>
+    <button type="submit">Submit Feedback</button>
+    <a class="btn" href="{{ url_for('view_tip', idx=(request.args.get('idx') or '') ) }}">Back</a>
+  </form>
+
+  <section class="feedback-section">
+    <h3>All Feedback</h3>
+    {% if feedbacks %}
+      <ul class="feedback-list">
+        {% for fb in feedbacks %}
+          <li><strong>{{ fb.username }}</strong> ({{ fb.date }}): {{ fb.comment }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No feedback yet for this tip.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

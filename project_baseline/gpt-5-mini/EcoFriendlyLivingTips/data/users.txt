@@ -1,0 +1,3 @@
+alice|password123|alice@example.com|Alice Green
+bob|hunter2|bob@example.com|Bob Forest
+carol|letmein|carol@example.com|Carol Meadows

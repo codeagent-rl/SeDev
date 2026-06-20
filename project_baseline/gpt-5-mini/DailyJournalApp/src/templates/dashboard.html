@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h3>Dashboard</h3>
+  <div style="margin-bottom:12px;">
+    <a href="{{ url_for('new_entry') }}" class="btn">New Entry</a>
+  </div>
+
+  {% if entries %}
+    {% for e in entries %}
+      <div class="entry">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <strong>{{ e.title }}</strong>
+            <div class="meta">Created at {{ e.date }}</div>
+          </div>
+          <div>
+            <a href="{{ url_for('view_entry', entry_id=e.id) }}">View</a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No entries yet. Click "New Entry" to create one.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block title %}Forum Topic: {{ topic.title }}{% endblock %}
+{% block content %}
+<h2>Forum Topic: {{ topic.title }}</h2>
+<p>Started by <strong>{{ topic.author }}</strong></p>
+
+<h3>Posts</h3>
+{% if posts %}
+    <ul>
+        {% for post in posts %}
+            <li>
+                <strong>{{ post.author }}:</strong><br>
+                <p>{{ post.content }}</p>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No posts in this topic yet.</p>
+{% endif %}
+
+{% if session.logged_in %}
+<h3>Add a New Post</h3>
+<form action="{{ url_for('view_topic', topic_id=topic.topic_id) }}" method="post">
+    <label for="content">Your Post:</label>
+    <textarea id="content" name="content" rows="5" required></textarea>
+    <button type="submit">Submit Post</button>
+</form>
+{% endif %}
+<p><a href="{{ url_for('forum') }}">Back to Forum</a></p>
+{% endblock %}

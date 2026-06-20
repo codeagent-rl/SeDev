@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Feedback{% endblock %}
+
+{% block content %}
+<h2>Submit Feedback</h2>
+{% if message %}
+    <p class="message">{{ message }}</p>
+{% endif %}
+<form method="POST">
+    <label for="tip_date">Date of Tip (YYYY-MM-DD):</label>
+    <input type="text" id="tip_date" name="tip_date" value="{{ '2023-01-01' }}" required> {# Pre-fill with example date #}
+    <label for="feedback_text">Your Feedback:</label>
+    <textarea id="feedback_text" name="feedback_text" rows="5" required></textarea>
+    <input type="submit" value="Submit Feedback">
+</form>
+
+<hr>
+
+<h2>Previous Feedback</h2>
+{% if current_feedback %}
+    {% for fb in current_feedback %}
+        <div class="feedback-item">
+            <p><strong>User:</strong> {{ fb.username }}</p>
+            <p><strong>Tip Date:</strong> {{ fb.tip_date }}</p>
+            <p><strong>Feedback:</strong> {{ fb.feedback_text }}</p>
+            <p><small><em>Submitted on: {{ fb.timestamp }}</em></small></p>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No feedback submitted yet.</p>
+{% endif %}
+{% endblock %}

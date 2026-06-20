@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h2>{{ culture.name }}</h2>
+  <p class="summary">{{ culture.summary }}</p>
+
+  <h3>Facts & Details</h3>
+  {% if facts %}
+    <ul class="facts">
+      {% for f in facts %}
+        <li>
+          <h4>{{ f.title }}</h4>
+          <p>{{ f.content }}</p>
+          <div class="fact-actions">
+            {% if f.id in bookmarks %}
+              <form method="post" action="{{ url_for('bookmark_remove') }}">
+                <input type="hidden" name="fact_id" value="{{ f.id }}">
+                <input type="hidden" name="next" value="{{ request.path }}">
+                <button type="submit" class="btn remove">Remove Bookmark</button>
+              </form>
+            {% else %}
+              <form method="post" action="{{ url_for('bookmark_add') }}">
+                <input type="hidden" name="fact_id" value="{{ f.id }}">
+                <input type="hidden" name="next" value="{{ request.path }}">
+                <button type="submit" class="btn add">Add Bookmark</button>
+              </form>
+            {% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No facts available for this culture.</p>
+  {% endif %}
+
+  <p><a href="{{ url_for('dashboard') }}">← Back to Dashboard</a></p>
+{% endblock %}

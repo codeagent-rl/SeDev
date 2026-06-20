@@ -1,0 +1,9 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h3>{{ entry.title }}</h3>
+  <div class="meta">Created at {{ entry.date }}</div>
+  <div style="margin-top:12px; white-space:pre-wrap;">{{ entry.content }}</div>
+  <div style="margin-top:12px;">
+    <a href="{{ url_for('dashboard') }}" class="btn">Back to Dashboard</a>
+  </div>
+{% endblock %}

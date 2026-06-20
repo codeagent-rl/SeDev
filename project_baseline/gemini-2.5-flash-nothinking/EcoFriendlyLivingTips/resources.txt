@@ -1,0 +1,4 @@
+title|url|description|author
+Greenpeace|https://www.greenpeace.org/|An independent global campaigning organization that acts to change attitudes and behavior, to protect and conserve the environment and to promote peace.|admin
+EarthDay.org|https://www.earthday.org/|EARTHDAY.ORG's mission is to diversify, educate and activate the environmental movement worldwide.|user1
+Zero Waste Home|https://zerowastehome.com/|A blog and resource for living a zero-waste lifestyle.|user2

@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block content %}
+  <div class="toolbar">
+    <form method="get" action="{{ url_for('dashboard') }}" class="search-form">
+      <input type="text" name="q" placeholder="Search cultures or facts..." value="{{ query }}">
+      <button type="submit">Search</button>
+    </form>
+    <a class="button" href="{{ url_for('bookmarks_view') }}">My Bookmarks</a>
+  </div>
+
+  <h2>Explore Cultures</h2>
+  {% if cultures %}
+    <ul class="cultures">
+      {% for c in cultures %}
+        <li class="culture">
+          <h3><a href="{{ url_for('culture_detail', culture_id=c.id) }}">{{ c.name }}</a></h3>
+          <p class="short">{{ c.short }}</p>
+          <p class="description">{{ c.description }}</p>
+          <a class="button" href="{{ url_for('culture_detail', culture_id=c.id) }}">Read More</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No cultures found.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,5 @@
+1|2026-02-15|Stay Hydrated|Drinking enough water is essential for overall health. Try to drink at least 8 glasses of water a day.
+2|2026-02-16|Morning Stretch|A short stretching routine in the morning can increase flexibility and reduce tension.
+3|2026-02-17|Balanced Diet|Include a variety of fruits, vegetables, whole grains, and lean proteins in your diet.
+4|2026-02-18|Sleep Well|Aim for 7-9 hours of sleep each night to support recovery and mental clarity.
+5|2026-02-19|Take Breaks|Take short breaks during work to rest your eyes and move your body to maintain productivity.

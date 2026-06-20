@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>外部资源</h2>
+    <form method="post" class="stacked-form">
+      <label>标题</label>
+      <input type="text" name="title" required>
+      <label>链接</label>
+      <input type="url" name="link" required>
+      <label>描述 (可选)</label>
+      <textarea name="description" rows="3"></textarea>
+      <button type="submit">添加资源</button>
+    </form>
+
+    <h3>社区分享的资源</h3>
+    {% for res in resources %}
+      <div class="post">
+        <h4><a href="{{ res.link }}" target="_blank" rel="noopener">{{ res.title }}</a></h4>
+        <p class="meta">作者：{{ res.author }} • {{ res.created_at }}</p>
+        <p>{{ res.description }}</p>
+      </div>
+    {% else %}
+      <p>暂无资源，欢迎添加！</p>
+    {% endfor %}
+  </div>
+{% endblock %}

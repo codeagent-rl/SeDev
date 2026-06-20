@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{% block title %}My Bookmarks{% endblock %}
+
+{% block content %}
+    <h2>My Bookmarked Culture Facts</h2>
+    
+    {% if bookmarked_cultures %}
+        <div class="culture-grid">
+            {% for culture in bookmarked_cultures %}
+                <div class="culture-card">
+                    <img src="{{ culture.thumbnail }}" alt="{{ culture.name }}">
+                    <h3><a href="{{ url_for('culture_details', culture_id=culture.id) }}">{{ culture.name }}</a></h3>
+                    <p>{{ culture.description | truncate(150, true) }}</p>
+                    <a href="{{ url_for('culture_details', culture_id=culture.id) }}" class="btn btn-small">View Details</a>
+                    <form method="POST" action="{{ url_for('unbookmark_culture', culture_id=culture.id) }}">
+                        <button type="submit" class="btn btn-danger btn-small">Unbookmark</button>
+                    </form>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>You haven't bookmarked any culture facts yet. <a href="{{ url_for('dashboard') }}">Explore cultures</a> to find some!</p>
+    {% endif %}
+
+    <p><a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a></p>
+{% endblock %}

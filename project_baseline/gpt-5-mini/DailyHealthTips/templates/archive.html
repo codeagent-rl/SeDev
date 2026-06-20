@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% block content %}
+  <div class="archive-box">
+    <h2>Tips Archive</h2>
+    <form method="get" action="{{ url_for('archive') }}" class="search-form">
+      <input type="text" name="q" placeholder="Search tips..." value="{{ query }}">
+      <button type="submit">Search</button>
+    </form>
+    {% if tips %}
+      <ul class="tips-list">
+        {% for t in tips %}
+          <li>
+            <a href="{{ url_for('tip_detail', tid=t.id) }}">{{ t.title }}</a>
+            <span class="date">{{ t.date }}</span>
+            <p class="excerpt">{{ t.content[:120] }}{% if t.content|length > 120 %}...{% endif %}</p>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No tips found.</p>
+    {% endif %}
+  </div>
+{% endblock %}

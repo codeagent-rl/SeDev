@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Dashboard</h2>
+  <div class="controls">
+    <a class="btn" href="{{ url_for('new_entry') }}">New Entry</a>
+    <a class="btn" href="{{ url_for('logout') }}">Logout</a>
+  </div>
+
+  {% if entries %}
+    <ul class="entries">
+      {% for entry in entries %}
+        <li class="entry">
+          <div class="entry-header">
+            <strong class="title">{{ entry.title }}</strong>
+            <span class="date">{{ entry.date }}</span>
+          </div>
+          <div class="excerpt">{{ entry.content[:200] }}{% if entry.content|length > 200 %}...{% endif %}</div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No entries yet. Click "New Entry" to create one.</p>
+  {% endif %}
+</div>
+{% endblock %}

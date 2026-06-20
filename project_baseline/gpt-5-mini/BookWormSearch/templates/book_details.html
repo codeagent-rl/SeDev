@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h2>{{ book.title }}</h2>
+  <p class="meta">作者: {{ book.author }}</p>
+  <h4>简介</h4>
+  <p>{{ book.summary }}</p>
+  <h4>详细描述</h4>
+  <p>{{ book.description }}</p>
+
+  <div class="actions">
+    {% if in_list %}
+      <button disabled>已在阅读清单中</button>
+    {% else %}
+      <form method="post" action="{{ url_for('add_book', book_id=book.id) }}">
+        <button type="submit">添加到阅读清单</button>
+      </form>
+    {% endif %}
+    <a class="btn-link" href="{{ url_for('dashboard') }}">返回搜索</a>
+  </div>
+{% endblock %}

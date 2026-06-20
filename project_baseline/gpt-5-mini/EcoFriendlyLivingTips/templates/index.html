@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h2>Welcome, {{ user.full_name or user.username }}!</h2>
+  <section>
+    <h3>Introduction to Eco-Friendly Living</h3>
+    <p>Welcome to EcoFriendlyLivingTips — your hub for simple, practical ways to reduce your environmental footprint. Explore tips, resources, and community discussions that help make sustainable choices easier every day.</p>
+    <ul>
+      <li>Reduce waste by composting and recycling.</li>
+      <li>Conserve water and energy at home.</li>
+      <li>Choose reusable products and reduce single-use plastics.</li>
+      <li>Support local and sustainable businesses.</li>
+    </ul>
+  </section>
+  <section class="quick-links">
+    <h3>Quick Links</h3>
+    <div class="links">
+      <a class="card" href="{{ url_for('tips') }}">Tips</a>
+      <a class="card" href="{{ url_for('resources') }}">Resources</a>
+      <a class="card" href="{{ url_for('forum') }}">Community Forum</a>
+      <a class="card" href="{{ url_for('profile') }}">Your Profile</a>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h2>External Resources</h2>
+  <section class="submit">
+    <h3>Add a Resource</h3>
+    <form method="post" action="{{ url_for('resources') }}">
+      <label>Title</label>
+      <input type="text" name="title" required>
+      <label>URL</label>
+      <input type="url" name="url" required>
+      <label>Description</label>
+      <textarea name="description" rows="3"></textarea>
+      <button type="submit">Add Resource</button>
+    </form>
+  </section>
+  <section class="list">
+    <h3>All Resources</h3>
+    {% if resources %}
+      {% for r in resources|reverse %}
+        <div class="resource">
+          <h4><a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.title }}</a></h4>
+          <p>{{ r.description }}</p>
+          <div class="meta">Submitted by {{ r.submitter }} at {{ r.timestamp }}</div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No resources yet. Add one!</p>
+    {% endif %}
+  </section>
+{% endblock %}

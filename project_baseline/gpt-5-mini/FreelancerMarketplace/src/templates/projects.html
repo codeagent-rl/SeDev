@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>项目管理</h2>
+
+  <section class="create-project">
+    <h3>创建新项目</h3>
+    <form method="post" action="{{ url_for('projects') }}">
+      <label>项目名称:
+        <input type="text" name="name" required>
+      </label>
+      <label>描述:
+        <textarea name="description"></textarea>
+      </label>
+      <label>指派给自由职业者:
+        <select name="freelancer_id" required>
+          <option value="">-- 选择自由职业者 --</option>
+          {% for f in freelancers %}
+            <option value="{{ f.id }}">{{ f.name }} ({{ f.skills }})</option>
+          {% endfor %}
+        </select>
+      </label>
+      <div class="actions">
+        <button type="submit">Create Project</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="project-listing">
+    <h3>所有项目</h3>
+    {% if projects %}
+      <table class="projects-table">
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Description</th><th>Freelancer</th><th>Owner</th></tr>
+        </thead>
+        <tbody>
+          {% for p in projects %}
+            <tr>
+              <td>{{ p.id }}</td>
+              <td>{{ p.name }}</td>
+              <td>{{ p.description }}</td>
+              <td>{{ p.freelancer_name }}</td>
+              <td>{{ p.owner }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>当前没有项目。</p>
+    {% endif %}
+  </section>
+{% endblock %}

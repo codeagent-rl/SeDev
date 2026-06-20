@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}My Reminders{% endblock %}
+
+{% block content %}
+    <h1>My Reminders for {{ username }}</h1>
+    {% if reminders %}
+        <ul class="event-list">
+            {% for event in reminders %}
+                <li>
+                    <div>
+                        <a href="{{ url_for('event_details', event_name=event.name) }}">{{ event.name }}</a>
+                        <p><strong>Date:</strong> {{ event.date }} | <strong>Category:</strong> {{ event.category }}</p>
+                    </div>
+                    <a href="{{ url_for('remove_reminder_route', event_name=event.name) }}" class="action-button remove">Remove Reminder</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>You currently have no reminders set.</p>
+    {% endif %}
+    <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+{% endblock %}

@@ -1,0 +1,8 @@
+[
+  {
+    "username": "new_user",
+    "full_name": "",
+    "bio": "",
+    "location": ""
+  }
+]

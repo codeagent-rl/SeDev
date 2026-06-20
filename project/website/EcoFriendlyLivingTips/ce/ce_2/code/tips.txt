@@ -1,0 +1,3 @@
+1a2b3c4d-5e6f-7890-1234-567890abcdef|Reduce, Reuse, Recycle|Always remember the three Rs. Reduce your consumption, reuse items whenever possible, and recycle what you can't.|admin|2023-10-26 10:00:00
+2b3c4d5e-6f78-9012-3456-7890abcdef12|Compost Your Food Scraps|Start a compost bin for fruit and vegetable scraps to enrich your garden soil and reduce landfill waste.|user1|2023-10-26 11:30:00
+3c4d5e6f-7890-1234-5678-90abcdef1234|Save Water at Home|Take shorter showers, fix leaky faucets, and turn off the tap while brushing your teeth to conserve water.|eco_warrior|2023-10-26 14:15:00

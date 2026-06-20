@@ -1,0 +1,5 @@
+1|Chinese New Year|2026-02-17|Festival|China|Marking the beginning of the lunar new year.|Chinese New Year is celebrated with family reunions, fireworks, and lion dances.
+2|Diwali|2026-11-04|Festival|India|Festival of Lights.|Diwali celebrates the victory of light over darkness with lamps, sweets, and fireworks.
+3|Carnival|2026-02-21|Festival|Brazil|Large festival with parades and samba.|Carnival in Rio features elaborate floats, costumes, and street parties.
+4|Oktoberfest|2026-09-19|Festival|Germany|Beer festival in Munich.|Oktoberfest is a world-famous beer festival with traditional music and food.
+5|Hanami|2026-04-01|Cultural|Japan|Cherry blossom viewing.|Hanami is the traditional custom of enjoying the transient beauty of flowers, especially cherry blossoms.

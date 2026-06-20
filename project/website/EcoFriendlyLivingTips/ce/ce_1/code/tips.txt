@@ -1,0 +1,4 @@
+d1a2b3c4-e5f6-7890-1234-567890abcdef|Reduce Plastic Use|Carry reusable bags, water bottles, and coffee cups to minimize single-use plastic waste.|user1|2023-10-26 10:00:00
+f1e2d3c4-b5a6-9876-5432-10fedcba9876|Save Energy at Home|Unplug electronics when not in use, switch to LED bulbs, and optimize thermostat settings.|eco_warrior|2023-10-26 11:30:00
+a1b2c3d4-e5f6-7890-1234-567890fedcba|Compost Food Scraps|Start a compost bin for fruit and vegetable scraps to enrich your garden soil and reduce landfill waste.|user1|2023-10-26 14:15:00
+520b58f4-e74b-4903-87ff-7fd771b96340|New Eco Tip|Use cloth bags instead of plastic.|admin|2026-02-20 17:07:38

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <title>BookWorm Search</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1><a href="{{ url_for('dashboard') }}">BookWorm Search</a></h1>
+        <nav>
+          {% if session.username %}
+            <span class="user">用户: {{ session.username }}</span>
+            <a href="{{ url_for('dashboard') }}">仪表盘</a>
+            <a href="{{ url_for('reading_list') }}">阅读清单</a>
+            <a href="{{ url_for('logout') }}">登出</a>
+          {% else %}
+            <a href="{{ url_for('login') }}">登录</a>
+            <a href="{{ url_for('register') }}">注册</a>
+          {% endif %}
+        </nav>
+      </header>
+
+      <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flashes">
+            {% for category, message in messages %}
+              <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer>
+        <p>BookWorm Search &copy; 简易本地版</p>
+      </footer>
+    </div>
+  </body>
+</html>

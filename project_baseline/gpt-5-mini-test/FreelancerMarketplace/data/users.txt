@@ -1,0 +1,3 @@
+{"id": 1, "username": "alice_updated", "password": "password123", "email": "alice_updated@example.com"}
+{"id": 2, "username": "bob", "password": "secret", "email": "bob@example.com"}
+{"id": 3, "username": "newuser", "password": "newpass123", "email": "newuser@example.com"}

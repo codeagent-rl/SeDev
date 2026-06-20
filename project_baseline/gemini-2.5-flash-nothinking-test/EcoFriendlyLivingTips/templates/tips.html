@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block title %}Eco-Friendly Tips{% endblock %}
+{% block content %}
+<h2>Eco-Friendly Tips</h2>
+{% if session.logged_in %}
+<h3>Submit a New Tip</h3>
+<form action="{{ url_for('tips') }}" method="post">
+    <label for="title">Title:</label>
+    <input type="text" id="title" name="title" required>
+    <label for="content">Content:</label>
+    <textarea id="content" name="content" rows="5" required></textarea>
+    <button type="submit">Submit Tip</button>
+</form>
+<hr>
+{% endif %}
+
+<h3>All Tips</h3>
+{% if tips %}
+    <ul>
+        {% for tip in tips %}
+            <li>
+                <strong>{{ tip.title }}</strong> by {{ tip.author }}<br>
+                <p>{{ tip.content }}</p>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No tips available yet. Be the first to submit one!</p>
+{% endif %}
+{% endblock %}

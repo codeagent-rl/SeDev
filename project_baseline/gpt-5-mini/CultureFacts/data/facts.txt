@@ -1,0 +1,6 @@
+1|1|Tea Ceremony|The Japanese tea ceremony (chanoyu) is a ritualized preparation of matcha tea emphasizing harmony and respect.
+2|1|Cherry Blossoms|Hanami is the tradition of enjoying the transient beauty of cherry blossoms each spring.
+3|2|Festival of Lights|Diwali, the festival of lights, symbolizes the victory of light over darkness.
+4|2|Yoga Origins|Yoga originated in ancient India and is both a physical discipline and a spiritual practice.
+5|3|Carnival|Brazil's Carnival is a massive festival held before Lent, featuring parades, music, and dance.
+6|3|Capoeira|Capoeira is an Afro-Brazilian martial art blending dance, acrobatics, and music.

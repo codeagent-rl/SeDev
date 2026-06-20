@@ -1,0 +1,88 @@
+[
+  {
+    "id": 1,
+    "title": "The Clever Hare",
+    "culture": "African",
+    "categories": [
+      "Fable",
+      "Animal"
+    ],
+    "keywords": [
+      "trickster",
+      "hare",
+      "wisdom"
+    ],
+    "summary": "A story about a clever hare who outsmarts stronger animals.",
+    "content": "Once upon a time in the savannah, a clever hare used his wit to survive and teach lessons to others...",
+    "background": "An African folktale passed down orally to teach the value of wit and intelligence."
+  },
+  {
+    "id": 2,
+    "title": "The Crane and the Crab",
+    "culture": "Japanese",
+    "categories": [
+      "Fable",
+      "Moral"
+    ],
+    "keywords": [
+      "crane",
+      "crab",
+      "reward",
+      "kindness"
+    ],
+    "summary": "A tale reminding people that kindness is rewarded.",
+    "content": "In a small coastal village, a crane and a crab formed an unlikely friendship that changed lives...",
+    "background": "A traditional Japanese folktale emphasizing kindness and reciprocity."
+  },
+  {
+    "id": 3,
+    "title": "The Moon Rabbit",
+    "culture": "Mesoamerican",
+    "categories": [
+      "Myth",
+      "Origin"
+    ],
+    "keywords": [
+      "moon",
+      "rabbit",
+      "sacrifice"
+    ],
+    "summary": "Explains why there appears to be a rabbit shape on the moon.",
+    "content": "Long ago, three animals were faced with a challenge from the gods, and the rabbit's sacrifice created a mark on the moon...",
+    "background": "A myth found in many cultures of the Americas explaining lunar patterns."
+  },
+  {
+    "id": 4,
+    "title": "The Story of Anansi",
+    "culture": "West African",
+    "categories": [
+      "Myth",
+      "Trickster"
+    ],
+    "keywords": [
+      "anansi",
+      "spider",
+      "trickster"
+    ],
+    "summary": "Anansi the spider uses cunning to influence the world of humans and gods.",
+    "content": "Anansi wanted all the stories in the world and set out on a journey to gather them from the sky god...",
+    "background": "Anansi tales are central to West African storytelling traditions."
+  },
+  {
+    "id": 5,
+    "title": "The Wise Woman of the Mountain",
+    "culture": "Native American",
+    "categories": [
+      "Legend",
+      "Wisdom"
+    ],
+    "keywords": [
+      "wise",
+      "mountain",
+      "healing"
+    ],
+    "summary": "A story about a healer who teaches respect for nature.",
+    "content": "High up on a sacred mountain lived a wise woman whose knowledge of plants healed many. She also guarded the balance of the land...",
+    "background": "A legend that highlights the relationship between people and the natural world."
+  }
+]

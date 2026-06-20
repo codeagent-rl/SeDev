@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Add Tip (Admin Tool)</h2>
+  <form method="post" action="{{ url_for('_add_tip') }}">
+    <label>Date (YYYY-MM-DD)
+      <input type="text" name="date" placeholder="YYYY-MM-DD">
+    </label>
+    <label>Title
+      <input type="text" name="title" required>
+    </label>
+    <label>Content
+      <textarea name="content" rows="5" required></textarea>
+    </label>
+    <button type="submit">Add Tip</button>
+  </form>
+  <p>This page is a small convenience for locally adding tips. It is not linked from the main UI.</p>
+</div>
+{% endblock %}

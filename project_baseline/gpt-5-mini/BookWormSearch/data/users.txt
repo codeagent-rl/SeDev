@@ -1,0 +1,3 @@
+alice:password1
+bob:secret
+charlie:12345

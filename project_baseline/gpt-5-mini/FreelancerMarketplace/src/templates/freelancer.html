@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>自由职业者详情</h2>
+  <div class="freelancer-detail">
+    <h3>{{ freelancer.name }}</h3>
+    <p><strong>邮箱:</strong> {{ freelancer.email }}</p>
+    <p><strong>技能:</strong> {{ freelancer.skills }}</p>
+    <p><strong>简介:</strong> {{ freelancer.bio }}</p>
+  </div>
+  <div class="actions">
+    <a class="button" href="{{ url_for('projects') }}">Manage Projects</a>
+    <a class="button" href="{{ url_for('home') }}">Back to Home</a>
+  </div>
+{% endblock %}

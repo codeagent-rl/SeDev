@@ -1,0 +1,2 @@
+1|alice|Compost kitchen scraps|Start a small compost bin for your kitchen scraps instead of throwing them away.|2025-01-15T08:30:00
+2|bob|Use reusable bags|Bring reusable shopping bags to avoid single-use plastic bags.|2025-02-02T12:00:00

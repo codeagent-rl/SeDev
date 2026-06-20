@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <h1>Welcome, {{ username }}!</h1>
+    <h2>Upcoming Cultural Events</h2>
+
+    <form class="search-form" action="{{ url_for('search_events') }}" method="GET">
+        <input type="text" name="query" placeholder="Search by keyword..." value="{{ search_query if search_query else '' }}">
+        <input type="text" name="category" placeholder="Filter by category..." value="{{ search_category if search_category else '' }}">
+        <input type="date" name="date" value="{{ search_date if search_date else '' }}">
+        <button type="submit">Search</button>
+        <button type="button" onclick="window.location.href='{{ url_for('dashboard') }}'">Clear Filters</button>
+    </form>
+
+    {% if events %}
+        <ul class="event-list">
+            {% for event in events %}
+                <li>
+                    <div>
+                        <a href="{{ url_for('event_details', event_name=event.name) }}">{{ event.name }}</a>
+                        <p><strong>Date:</strong> {{ event.date }} | <strong>Category:</strong> {{ event.category }}</p>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No events found.</p>
+    {% endif %}
+{% endblock %}

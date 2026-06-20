@@ -1,0 +1,4 @@
+topic_id|post_id|author|content
+1|1|admin|Hello everyone! Feel free to share your thoughts.
+1|2|user1|I've found that using a rain barrel for irrigation is a game-changer!
+2|1|user2|Taking shorter showers and fixing leaky faucets are good starting points.

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Daily Journal App</title>
+    <style>
+      body { font-family: Arial, sans-serif; background:#f6f6f6; margin:0; padding:0; }
+      .container { max-width:800px; margin:30px auto; background:#fff; padding:20px; box-shadow:0 0 8px rgba(0,0,0,0.1); }
+      header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+      a { color:#2a7ae2; text-decoration:none; }
+      .btn { display:inline-block; padding:8px 12px; background:#2a7ae2; color:#fff; border-radius:4px; text-decoration:none; }
+      .btn-danger { background:#e24a4a; }
+      .flash { padding:10px; margin-bottom:10px; border-radius:4px; }
+      .flash-success { background:#e6f4ea; color:#256029; }
+      .flash-error { background:#fdecea; color:#822420; }
+      .entry { border-bottom:1px solid #eee; padding:10px 0; }
+      label { display:block; margin-top:10px; }
+      input[type="text"], input[type="password"], textarea { width:100%; padding:8px; box-sizing:border-box; margin-top:6px; }
+      textarea { min-height:200px; }
+      .meta { color:#777; font-size:0.9em; }
+      nav a { margin-left:12px; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div>
+          <h2 style="margin:0">Daily Journal App</h2>
+          <div style="color:#666; font-size:0.9em;">A simple local text-file based journal</div>
+        </div>
+        <div>
+          {% if session.username %}
+            <span>Signed in as <strong>{{ session.username }}</strong></span>
+            <a href="{{ url_for('dashboard') }}" class="btn" style="margin-left:8px;">Dashboard</a>
+            <a href="{{ url_for('logout') }}" class="btn btn-danger" style="margin-left:8px;">Logout</a>
+          {% else %}
+            <a href="{{ url_for('login') }}" class="btn">Login</a>
+            <a href="{{ url_for('register') }}" class="btn" style="margin-left:8px;">Register</a>
+          {% endif %}
+        </div>
+      </header>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, msg in messages %}
+            <div class="flash {% if category == 'success' %}flash-success{% else %}flash-error{% endif %}">{{ msg }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </div>
+  </body>
+</html>

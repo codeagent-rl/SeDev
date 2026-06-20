@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Projects{% endblock %}
+
+{% block content %}
+    <h2>Manage Projects</h2>
+
+    <h3>Current Projects</h3>
+    {% if projects %}
+        <ul>
+            {% for project in projects %}
+                <li>
+                    <div>
+                        <strong>{{ project.name }}</strong> (ID: {{ project.id }})<br>
+                        Description: {{ project.description }}<br>
+                        Assigned to: {{ project.assigned_freelancer_name if project.assigned_freelancer_name else 'Unassigned' }}<br>
+                        Status: {{ project.status }}
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No projects created yet.</p>
+    {% endif %}
+
+    <h3>Create New Project</h3>
+    <form action="{{ url_for('create_project') }}" method="post">
+        <div>
+            <label for="project_name">Project Name:</label>
+            <input type="text" id="project_name" name="project_name" required>
+        </div>
+        <div>
+            <label for="description">Description:</label>
+            <textarea id="description" name="description" rows="4" required></textarea>
+        </div>
+        <div>
+            <label for="assigned_freelancer_id">Assign Freelancer:</label>
+            <select id="assigned_freelancer_id" name="assigned_freelancer_id" required>
+                {% for freelancer in freelancers %}
+                    <option value="{{ freelancer.id }}">{{ freelancer.name }} ({{ freelancer.skill }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <button type="submit">Create Project</button>
+        </div>
+    </form>
+{% endblock %}

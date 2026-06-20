@@ -1,0 +1,5 @@
+POST|p1a2b3c4-d5e6-7890-1234-567890abcdef|Best ways to reduce plastic use?|I'm trying to cut down on plastic. Any creative ideas or products you recommend?|user1|2023-10-26 16:00:00
+REPLY|r1a2b3c4-d5e6-7890-1234-567890abcdef|p1a2b3c4-d5e6-7890-1234-567890abcdef|Reusable produce bags and buying in bulk have been game changers for me!|admin|2023-10-26 16:15:00
+REPLY|r2a2b3c4-d5e6-7890-1234-567890abcdef|p1a2b3c4-d5e6-7890-1234-567890abcdef|Consider making your own cleaning products to avoid plastic bottles.|eco_warrior|2023-10-26 16:30:00
+POST|p2b3c4d5-e6f7-8901-2345-67890abcdef1|Tips for starting an urban garden?|I live in an apartment but want to grow some herbs and veggies. Any advice for small spaces?|eco_warrior|2023-10-26 17:00:00
+REPLY|r3b3c4d5-e6f7-8901-2345-67890abcdef1|p2b3c4d5-e6f7-8901-2345-67890abcdef1|Vertical gardens are great for small balconies! Also, choose plants that don't need too much space.|user1|2023-10-26 17:30:00

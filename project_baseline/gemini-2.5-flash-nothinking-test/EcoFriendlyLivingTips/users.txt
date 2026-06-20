@@ -1,0 +1,4 @@
+username|password|email|bio
+admin|adminpass|admin@example.com|I am the administrator of EcoFriendlyLivingTips.
+user1|pass1|user1@example.com|Enthusiastic about sustainable living.
+user2|pass2|user2@example.com|Learning to reduce my carbon footprint.

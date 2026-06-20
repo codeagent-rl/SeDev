@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}{{ book.get_title() }}{% endblock %}
+
+{% block content %}
+    {% if book %}
+        <h2>{{ book.get_title() }}</h2>
+        <p><strong>Author:</strong> {{ book.get_author() }}</p>
+        <p><strong>Summary:</strong> {{ book.get_summary() }}</p>
+        <p><strong>Description:</strong> {{ book.get_description() }}</p>
+
+        <form method="POST" action="{{ url_for('add_to_reading_list', book_title=book.get_title()) }}">
+            <button type="submit">Add to Reading List</button>
+        </form>
+        <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+    {% else %}
+        <p>Book not found.</p>
+        <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+    {% endif %}
+{% endblock %}

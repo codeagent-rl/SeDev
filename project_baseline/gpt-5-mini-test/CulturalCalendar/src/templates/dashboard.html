@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="container">
+    <h2>Upcoming Cultural Events</h2>
+
+    <form method="get" action="{{ url_for('dashboard') }}" class="search-form">
+      <input type="text" name="q" placeholder="Search by keyword" value="{{ q }}" />
+      <select name="category">
+        <option value="">All Categories</option>
+        {% for cat in categories %}
+          <option value="{{ cat }}" {% if cat == category %}selected{% endif %}>{{ cat }}</option>
+        {% endfor %}
+      </select>
+      <input type="text" name="date" placeholder="Date (YYYY-MM or YYYY-MM-DD)" value="{{ date }}" />
+      <button type="submit">Search</button>
+      <a href="{{ url_for('dashboard') }}" class="clear">Clear</a>
+    </form>
+
+    {% if events %}
+      <ul class="events">
+        {% for e in events %}
+          <li>
+            <div class="left">
+              <strong>{{ e.title }}</strong>
+              <div class="meta">{{ e.date }} | {{ e.location }} | {{ e.category }}</div>
+              <p>{{ e.summary }}</p>
+            </div>
+            <div class="right">
+              <a class="btn" href="{{ url_for('event_detail', event_id=e.id) }}">View Details</a>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No events found.</p>
+    {% endif %}
+  </div>
+{% endblock %}

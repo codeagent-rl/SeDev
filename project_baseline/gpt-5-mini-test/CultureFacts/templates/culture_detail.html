@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h2>{{ culture.name }}</h2>
+  <p class="short">{{ culture.short }}</p>
+  <p><strong>Description:</strong> {{ culture.description }}</p>
+  <p><strong>History:</strong> {{ culture.history }}</p>
+  <p><strong>Traditions:</strong> {{ culture.traditions }}</p>
+  <p><strong>Unique Aspects:</strong> {{ culture.unique_aspects }}</p>
+
+  <h3>Interesting Facts</h3>
+  <ul class="facts">
+    {% for fact in culture.facts %}
+      <li>
+        <span class="fact-text">{{ fact }}</span>
+        <form method="post" action="{{ url_for('bookmark') }}" class="bookmark-form">
+          <input type="hidden" name="culture_id" value="{{ culture.id }}">
+          <input type="hidden" name="fact_index" value="{{ loop.index0 }}">
+          <button type="submit">Bookmark</button>
+        </form>
+      </li>
+    {% endfor %}
+  </ul>
+
+  <p><a href="{{ url_for('dashboard') }}">&laquo; Back to Dashboard</a></p>
+{% endblock %}

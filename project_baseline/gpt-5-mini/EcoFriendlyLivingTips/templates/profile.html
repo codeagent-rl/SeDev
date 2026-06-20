@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h2>Your Profile</h2>
+  <form method="post" action="{{ url_for('profile') }}">
+    <label>Username</label>
+    <input type="text" value="{{ user.username }}" disabled>
+    <label>Full Name</label>
+    <input type="text" name="full_name" value="{{ user.full_name }}">
+    <label>Email</label>
+    <input type="email" name="email" value="{{ user.email }}">
+    <label>Change Password (leave blank to keep current)</label>
+    <input type="password" name="password">
+    <button type="submit">Update Profile</button>
+  </form>
+{% endblock %}

@@ -1,0 +1,743 @@
+#_#unit_test_result#_#
+{'category': 'website', 'project_name': 'ce_2', 'passed': 6, 'failed': 2, 'errors': 0, 'total': 8, 'output': 'test_add_book_to_reading_list (testcode.TestBookWormSearch.test_add_book_to_reading_list) ... FAIL\ntest_book_search (testcode.TestBookWormSearch.test_book_search) ... ok\ntest_local_data_storage (testcode.TestBookWormSearch.test_local_data_storage) ... FAIL\ntest_user_login (testcode.TestBookWormSearch.test_user_login) ... ok\ntest_user_logout (testcode.TestBookWormSearch.test_user_logout) ... ok\ntest_user_registration (testcode.TestBookWormSearch.test_user_registration) ... ok\ntest_view_and_manage_reading_list (testcode.TestBookWormSearch.test_view_and_manage_reading_list) ... ok\ntest_view_book_details (testcode.TestBookWormSearch.test_view_book_details) ... ok\n======================================================================\nFAIL: test_add_book_to_reading_list (testcode.TestBookWormSearch.test_add_book_to_reading_list)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File "D:\\Project\\ATEdev\\SE_main\\project\\website\\BookWormSearch\\ce\\ce_2\\code\\testcode.py", line 108, in test_add_book_to_reading_list\n    self.assertIn("added to your reading list", self.driver.page_source)\nAssertionError: \'added to your reading list\' not found in \'<html lang="en"><head>\\n    <meta charset="UTF-8">\\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\\n    <title>BookWorm Search - The Great Adventure</title>\\n    <style>\\n        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; color: #333; }\\n        .container { width: 80%; margin: 20px auto; background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }\\n        .navbar { background-color: #333; color: #fff; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; }\\n        .navbar a { color: #fff; text-decoration: none; margin-left: 15px; }\\n        .navbar a:hover { text-decoration: underline; }\\n        .navbar .logo { font-weight: bold; font-size: 1.2em; }\\n        h1, h2 { color: #333; }\\n        form { margin-bottom: 20px; }\\n        input[type="text"], input[type="password"], input[type="submit"], button {\\n            padding: 10px; margin: 5px 0; border-radius: 4px; border: 1px solid #ddd;\\n        }\\n        input[type="submit"], button { background-color: #007bff; color: white; cursor: pointer; border: none; }\\n        input[type="submit"]:hover, button:hover { background-color: #0056b3; }\\n        .message { padding: 10px; margin-bottom: 10px; border-radius: 4px; }\\n        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }\\n        .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }\\n        ul { list-style: none; padding: 0; }\\n        li { background-color: #e9ecef; margin-bottom: 10px; padding: 15px; border-radius: 5px; display: flex; justify-content: space-between; align-items: center; }\\n        li a { text-decoration: none; color: #007bff; }\\n        li a:hover { text-decoration: underline; }\\n    </style>\\n</head>\\n<body>\\n    <div class="navbar">\\n        <span class="logo">BookWorm Search</span>\\n        <div>\\n            \\n                <span>Welcome, user1!</span>\\n                <a href="/dashboard">Dashboard</a>\\n                <a href="/reading_list">My Reading List</a>\\n                <a href="/logout">Logout</a>\\n            \\n        </div>\\n    </div>\\n    <div class="container">\\n        \\n            \\n                <ul class="flashes">\\n                    \\n                        <li class="message info">\\\'The Great Adventure\\\' is already in your reading list.</li>\\n                    \\n                </ul>\\n            \\n        \\n        \\n    \\n        <h2>The Great Adventure</h2>\\n        <p><strong>Author:</strong> Alice Wonderland</p>\\n        <p><strong>Summary:</strong> A thrilling journey through mystical lands.</p>\\n        <p><strong>Description:</strong> Join Alice Wonderland on an unforgettable adventure as she navigates through enchanted forests, encounters magical creatures, and uncovers ancient secrets. This epic tale is filled with bravery, friendship, and self-discovery.</p>\\n\\n        <form method="POST" action="/add_to_reading_list/The%20Great%20Adventure">\\n            <button type="submit">Add to Reading List</button>\\n        </form>\\n        <p><a href="/dashboard">Back to Dashboard</a></p>\\n    \\n\\n    </div>\\n\\n</body></html>\'\n======================================================================\nFAIL: test_local_data_storage (testcode.TestBookWormSearch.test_local_data_storage)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File "D:\\Project\\ATEdev\\SE_main\\project\\website\\BookWormSearch\\ce\\ce_2\\code\\testcode.py", line 150, in test_local_data_storage\n    self.assertNotIn("The Great Adventure", self.driver.page_source)\nAssertionError: \'The Great Adventure\' unexpectedly found in \'<html lang="en"><head>\\n    <meta charset="UTF-8">\\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\\n    <title>BookWorm Search - My Reading List</title>\\n    <style>\\n        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; color: #333; }\\n        .container { width: 80%; margin: 20px auto; background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }\\n        .navbar { background-color: #333; color: #fff; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; }\\n        .navbar a { color: #fff; text-decoration: none; margin-left: 15px; }\\n        .navbar a:hover { text-decoration: underline; }\\n        .navbar .logo { font-weight: bold; font-size: 1.2em; }\\n        h1, h2 { color: #333; }\\n        form { margin-bottom: 20px; }\\n        input[type="text"], input[type="password"], input[type="submit"], button {\\n            padding: 10px; margin: 5px 0; border-radius: 4px; border: 1px solid #ddd;\\n        }\\n        input[type="submit"], button { background-color: #007bff; color: white; cursor: pointer; border: none; }\\n        input[type="submit"]:hover, button:hover { background-color: #0056b3; }\\n        .message { padding: 10px; margin-bottom: 10px; border-radius: 4px; }\\n        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }\\n        .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }\\n        ul { list-style: none; padding: 0; }\\n        li { background-color: #e9ecef; margin-bottom: 10px; padding: 15px; border-radius: 5px; display: flex; justify-content: space-between; align-items: center; }\\n        li a { text-decoration: none; color: #007bff; }\\n        li a:hover { text-decoration: underline; }\\n    </style>\\n</head>\\n<body>\\n    <div class="navbar">\\n        <span class="logo">BookWorm Search</span>\\n        <div>\\n            \\n                <span>Welcome, user1!</span>\\n                <a href="/dashboard">Dashboard</a>\\n                <a href="/reading_list">My Reading List</a>\\n                <a href="/logout">Logout</a>\\n            \\n        </div>\\n    </div>\\n    <div class="container">\\n        \\n            \\n                <ul class="flashes">\\n                    \\n                        <li class="message success">\\\'The Great Adventure\\\' removed from your reading list.</li>\\n                    \\n                </ul>\\n            \\n        \\n        \\n    <h2>My Reading List</h2>\\n    \\n        <ul>\\n            \\n                <li>\\n                    <div>\\n                        <strong><a href="/book_details/Coding%20for%20Dummies">Coding for Dummies</a></strong> by Code Master\\n                    </div>\\n                    <form method="POST" action="/remove_from_reading_list/Coding%20for%20Dummies">\\n                        <button type="submit">Remove</button>\\n                    </form>\\n                </li>\\n            \\n        </ul>\\n    \\n    <p><a href="/dashboard">Back to Dashboard</a></p>\\n\\n    </div>\\n\\n</body></html>\'\n----------------------------------------------------------------------\nRan 8 tests in 65.290s\nFAILED (failures=2)\n'}
+
+
+#_#code_feedback#_#
+### 1. Summarize Test Pass Cases
+
+Here's a summary of the passed test cases, focusing on the project code's implementation:
+
+---
+
+**Passed Test Case: `test_book_search`**
+
+**Key Functionality:** Allows users to search for books based on a query matching title, author, summary, or description.
+
+**Project Code Pseudocode:**
+
+**File: `book_manager.py`**
+```pseudocode
+CLASS Book:
+    PRIVATE __title: STRING
+    PRIVATE __author: STRING
+    PRIVATE __summary: STRING
+    PRIVATE __description: STRING
+
+    METHOD __init__(title: STRING, author: STRING, summary: STRING, description: STRING):
+        SET self.__title = title
+        SET self.__author = author
+        SET self.__summary = summary
+        SET self.__description = description
+
+    METHOD get_title() -> STRING:
+        RETURN self.__title
+
+    METHOD get_author() -> STRING:
+        RETURN self.__author
+
+    METHOD get_summary() -> STRING:
+        RETURN self.__summary
+
+    METHOD get_description() -> STRING:
+        RETURN self.__description
+
+CLASS BookManager:
+    PRIVATE __books_file: STRING
+    PRIVATE __books: LIST[Book]
+
+    METHOD __init__(books_file: STRING):
+        SET self.__books_file = books_file
+        CALL self.__ensure_file_exists()
+        SET self.__books = self.load_books()
+
+    METHOD __ensure_file_exists():
+        IF NOT os.path.exists(self.__books_file):
+            OPEN self.__books_file IN WRITE MODE AS f:
+                # Create an empty file
+            CLOSE f
+
+    METHOD load_books() -> LIST[Book]:
+        SET books = EMPTY LIST
+        OPEN self.__books_file IN READ MODE AS f:
+            FOR EACH line IN f:
+                SET parts = line.strip().split('|')
+                IF LENGTH(parts) == 4:
+                    ADD Book(parts[0], parts[1], parts[2], parts[3]) TO books
+            CLOSE f
+        RETURN books
+
+    METHOD search_books(query: STRING) -> LIST[Book]:
+        SET query = query.lower()
+        SET results = EMPTY LIST
+        FOR EACH book IN self.__books:
+            IF query IN book.get_title().lower() OR \
+               query IN book.get_author().lower() OR \
+               query IN book.get_summary().lower() OR \
+               query IN book.get_description().lower():
+                ADD book TO results
+        RETURN results
+
+    METHOD get_book_by_title(title: STRING) -> Book:
+        FOR EACH book IN self.__books:
+            IF book.get_title() == title:
+                RETURN book
+        RETURN None
+
+**File: `main.py`**
+```pseudocode
+CLASS Main:
+    # ... (initialization of Flask app, file paths, managers)
+
+    METHOD setup_routes():
+        # ...
+
+        @self.app.route('/dashboard', methods=['GET', 'POST'])
+        FUNCTION dashboard():
+            IF 'username' NOT IN session:
+                flash('Please log in to access the dashboard.', 'error')
+                RETURN redirect(url_for('login'))
+
+            SET query = request.args.get('query', '')
+            SET books = EMPTY LIST
+            IF query:
+                SET books = self.book_manager.search_books(query)
+            ELSE:
+                SET books = self.book_manager.load_books() # Display all books if no query
+
+            RETURN render_template('dashboard.html', books=books, query=query)
+
+        # ...
+
+**File: `templates/dashboard.html`**
+```html
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <h2>Dashboard</h2>
+    <form method="GET" action="{{ url_for('dashboard') }}">
+        <input type="text" name="query" placeholder="Search for books..." value="{{ request.args.get('query', '') }}">
+        <input type="submit" value="Search">
+    </form>
+
+    {% if books %}
+        <h3>Search Results:</h3>
+        <ul>
+            {% for book in books %}
+                <li>
+                    <div>
+                        <strong><a href="{{ url_for('book_details', book_title=book.get_title()) }}">{{ book.get_title() }}</a></strong> by {{ book.get_author() }}<br>
+                        <small>{{ book.get_summary() }}</small>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% elif query and not books %}
+        <p>No books found for "{{ query }}".</p>
+    {% endif %}
+{% endblock %}
+```
+
+**Special Third-Party Libraries:**
+*   **`os` (Python Standard Library):** Used in `BookManager`'s `__ensure_file_exists` to check if the `books.txt` file exists.
+*   **`Flask`:** The web framework. `self.app.route` decorates functions to handle specific URL paths and HTTP methods. `request.args.get` retrieves query parameters from the URL. `render_template` renders HTML templates, passing data to them. `url_for` generates URLs for specific functions.
+*   **Jinja2 (Templating Engine, integrated with Flask):** Used in `dashboard.html` for `{% extends %}`, `{% block %}`, `{{ variable }}`, `{% if %}`, `{% for %}` to dynamically display content based on data passed from the Flask backend.
+
+---
+
+**Passed Test Case: `test_user_login`**
+
+**Key Functionality:** Allows existing users to log into the application using their username and password.
+
+**Project Code Pseudocode:**
+
+**File: `auth.py`**
+```pseudocode
+CLASS User:
+    PRIVATE __username: STRING
+    PRIVATE __password: STRING
+
+    METHOD __init__(username: STRING, password: STRING):
+        SET self.__username = username
+        SET self.__password = password
+
+    METHOD get_username() -> STRING:
+        RETURN self.__username
+
+    METHOD check_password(password: STRING) -> BOOL:
+        RETURN self.__password == password
+
+CLASS AuthManager:
+    PRIVATE __users_file: STRING
+
+    METHOD __init__(users_file: STRING):
+        SET self.__users_file = users_file
+        CALL self.__ensure_file_exists()
+
+    METHOD __ensure_file_exists():
+        IF NOT os.path.exists(self.__users_file):
+            OPEN self.__users_file IN WRITE MODE AS f:
+                # Create an empty file
+            CLOSE f
+
+    METHOD login_user(username: STRING, password: STRING) -> BOOL:
+        OPEN self.__users_file IN READ MODE AS f:
+            FOR EACH line IN f:
+                SET stored_username, stored_password = line.strip().split('|')
+                IF stored_username == username AND stored_password == password:
+                    RETURN True
+            CLOSE f
+        RETURN False
+
+    METHOD get_user(username: STRING) -> User:
+        OPEN self.__users_file IN READ MODE AS f:
+            FOR EACH line IN f:
+                SET stored_username, stored_password = line.strip().split('|')
+                IF stored_username == username:
+                    RETURN User(stored_username, stored_password)
+            CLOSE f
+        RETURN None
+
+**File: `main.py`**
+```pseudocode
+CLASS Main:
+    # ... (initialization of Flask app, file paths, managers)
+
+    METHOD setup_routes():
+        # ...
+
+        @self.app.route('/login', methods=['GET', 'POST'])
+        FUNCTION login():
+            IF request.method == 'POST':
+                SET username = request.form['username']
+                SET password = request.form['password']
+                IF self.auth_manager.login_user(username, password):
+                    SET session['username'] = username
+                    flash('Login successful!', 'success')
+                    RETURN redirect(url_for('dashboard'))
+                ELSE:
+                    flash('Invalid username or password.', 'error')
+            RETURN render_template('login.html')
+
+        # ...
+
+**File: `templates/login.html`**
+```html
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+    <h2>Login</h2>
+    <form method="POST" action="{{ url_for('login') }}">
+        <label for="username">Username:</label><br>
+        <input type="text" id="username" name="username" required><br>
+        <label for="password">Password:</label><br>
+        <input type="password" id="password" name="password" required><br><br>
+        <input type="submit" value="Login">
+    </form>
+    <p>Don't have an account? <a href="{{ url_for('register') }}">Register here</a>.</p>
+{% endblock %}
+```
+
+**Special Third-Party Libraries:**
+*   **`os` (Python Standard Library):** Used in `AuthManager`'s `__ensure_file_exists` to check if the `users.txt` file exists.
+*   **`Flask`:** `self.app.route` handles login requests. `request.form` accesses data submitted via POST. `session` is used to store user's login state (username). `flash` displays messages to the user. `redirect` and `url_for` manage navigation.
+*   **Jinja2:** Used in `login.html` for templating.
+
+---
+
+**Passed Test Case: `test_user_logout`**
+
+**Key Functionality:** Allows logged-in users to terminate their session and return to the login page.
+
+**Project Code Pseudocode:**
+
+**File: `main.py`**
+```pseudocode
+CLASS Main:
+    # ... (initialization of Flask app, file paths, managers)
+
+    METHOD setup_routes():
+        # ...
+
+        @self.app.route('/logout')
+        FUNCTION logout():
+            session.pop('username', None) # Remove username from session
+            flash('You have been logged out.', 'info')
+            RETURN redirect(url_for('login'))
+
+        # ...
+
+**File: `templates/base.html`**
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ... -->
+</head>
+<body>
+    <div class="navbar">
+        <span class="logo">BookWorm Search</span>
+        <div>
+            {% if session.username %}
+                <span>Welcome, {{ session.username }}!</span>
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('reading_list') }}">My Reading List</a>
+                <a href="{{ url_for('logout') }}">Logout</a> {# <-- Logout link #}
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Register</a>
+            {% endif %}
+        </div>
+    </div>
+    <!-- ... -->
+</body>
+</html>
+```
+
+**Special Third-Party Libraries:**
+*   **`Flask`:** `session.pop` removes a key from the session, effectively logging out the user. `flash` displays a logout message. `redirect` and `url_for` navigate to the login page.
+*   **Jinja2:** Used in `base.html` to conditionally display the "Logout" link when a user is logged in (`session.username` exists).
+
+---
+
+**Passed Test Case: `test_user_registration`**
+
+**Key Functionality:** Allows new users to register an account with a unique username and password. Prevents registration with existing usernames.
+
+**Project Code Pseudocode:**
+
+**File: `auth.py`**
+```pseudocode
+CLASS User:
+    # ... (same as in test_user_login)
+
+CLASS AuthManager:
+    # ... (same as in test_user_login)
+
+    METHOD register_user(username: STRING, password: STRING) -> BOOL:
+        OPEN self.__users_file IN READ MODE AS f:
+            FOR EACH line IN f:
+                IF line.strip().startswith(f"{username}|"):
+                    RETURN False  # Username already exists
+            CLOSE f
+
+        OPEN self.__users_file IN APPEND MODE AS f:
+            f.write(f"{username}|{password}\n")
+            CLOSE f
+        RETURN True
+
+    # ... (other methods)
+
+**File: `main.py`**
+```pseudocode
+CLASS Main:
+    # ... (initialization of Flask app, file paths, managers)
+
+    METHOD setup_routes():
+        @self.app.route('/register', methods=['GET', 'POST'])
+        FUNCTION register():
+            IF request.method == 'POST':
+                SET username = request.form['username']
+                SET password = request.form['password']
+                IF self.auth_manager.register_user(username, password):
+                    flash('Registration successful! Please log in.', 'success')
+                    RETURN redirect(url_for('login'))
+                ELSE:
+                    flash('Username already exists. Please choose a different one.', 'error')
+            RETURN render_template('registration.html')
+
+        # ...
+
+**File: `templates/registration.html`**
+```html
+{% extends "base.html" %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+    <h2>Register</h2>
+    <form method="POST" action="{{ url_for('register') }}">
+        <label for="username">Username:</label><br>
+        <input type="text" id="username" name="username" required><br>
+        <label for="password">Password:</label><br>
+        <input type="password" id="password" name="password" required><br><br>
+        <input type="submit" value="Register">
+    </form>
+    <p>Already have an account? <a href="{{ url_for('login') }}">Login here</a>.</p>
+{% endblock %}
+```
+
+**Special Third-Party Libraries:**
+*   **`os` (Python Standard Library):** Used in `AuthManager`'s `__ensure_file_exists` to check if the `users.txt` file exists.
+*   **`Flask`:** `self.app.route` handles registration requests. `request.form` accesses submitted data. `flash` displays success or error messages. `redirect` and `url_for` manage navigation.
+*   **Jinja2:** Used in `registration.html` for templating.
+
+---
+
+**Passed Test Case: `test_view_and_manage_reading_list`**
+
+**Key Functionality:** Allows logged-in users to view their personalized reading list and remove books from it.
+
+**Project Code Pseudocode:**
+
+**File: `reading_list_manager.py`**
+```pseudocode
+CLASS ReadingListManager:
+    PRIVATE __reading_list_file: STRING
+
+    METHOD __init__(reading_list_file: STRING):
+        SET self.__reading_list_file = reading_list_file
+        CALL self.__ensure_file_exists()
+
+    METHOD __ensure_file_exists():
+        IF NOT os.path.exists(self.__reading_list_file):
+            OPEN self.__reading_list_file IN WRITE MODE AS f:
+                # Create an empty file
+            CLOSE f
+
+    METHOD get_reading_list(username: STRING) -> LIST[STRING]:
+        SET reading_list = EMPTY LIST
+        OPEN self.__reading_list_file IN READ MODE AS f:
+            FOR EACH line IN f:
+                SET parts = line.strip().split('|')
+                IF LENGTH(parts) == 2 AND parts[0] == username:
+                    ADD parts[1] TO reading_list
+            CLOSE f
+        RETURN reading_list
+
+    METHOD remove_from_reading_list(username: STRING, book_title: STRING) -> BOOL:
+        SET lines = EMPTY LIST
+        SET found = False
+        OPEN self.__reading_list_file IN READ MODE AS f:
+            FOR EACH line IN f:
+                SET parts = line.strip().split('|')
+                IF LENGTH(parts) == 2 AND parts[0] == username AND parts[1] == book_title:
+                    SET found = True
+                ELSE:
+                    ADD line TO lines
+            CLOSE f
+
+        IF found:
+            OPEN self.__reading_list_file IN WRITE MODE AS f:
+                f.writelines(lines)
+            CLOSE f
+            RETURN True
+        RETURN False
+
+    # ... (add_to_reading_list method)
+
+**File: `main.py`**
+```pseudocode
+CLASS Main:
+    # ... (initialization of Flask app, file paths, managers)
+
+    METHOD setup_routes():
+        # ...
+
+        @self.app.route('/reading_list')
+        FUNCTION reading_list():
+            IF 'username' NOT IN session:
+                flash('Please log in to view your reading list.', 'error')
+                RETURN redirect(url_for('login'))
+
+            SET username = session['username']
+            SET book_titles = self.reading_list_manager.get_reading_list(username)
+            SET reading_list_books = EMPTY LIST
+            FOR EACH title IN book_titles:
+                SET book = self.book_manager.get_book_by_title(title)
+                IF book IS NOT None:
+                    ADD book TO reading_list_books
+            RETURN render_template('reading_list.html', reading_list_books=reading_list_books)
+
+        @self.app.route('/remove_from_reading_list/<path:book_title>', methods=['POST'])
+        FUNCTION remove_from_reading_list(book_title):
+            IF 'username' NOT IN session:
+                flash('Please log in to manage your reading list.', 'error')
+                RETURN redirect(url_for('login'))
+
+            SET username = session['username']
+            IF self.reading_list_manager.remove_from_reading_list(username, book_title):
+                flash(f"'{book_title}' removed from your reading list.", 'success')
+            ELSE:
+                flash(f"Could not remove '{book_title}' from your reading list.", 'error')
+            RETURN redirect(url_for('reading_list'))
+
+        # ...
+
+**File: `templates/reading_list.html`**
+```html
+{% extends "base.html" %}
+
+{% block title %}My Reading List{% endblock %}
+
+{% block content %}
+    <h2>My Reading List</h2>
+    {% if reading_list_books %}
+        <ul>
+            {% for book in reading_list_books %}
+                <li>
+                    <div>
+                        <strong><a href="{{ url_for('book_details', book_title=book.get_title()) }}">{{ book.get_title() }}</a></strong> by {{ book.get_author() }}
+                    </div>
+                    <form method="POST" action="{{ url_for('remove_from_reading_list', book_title=book.get_title()) }}">
+                        <button type="submit">Remove</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Your reading list is empty.</p>
+    {% endif %}
+    <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+{% endblock %}
+```
+
+**Special Third-Party Libraries:**
+*   **`os` (Python Standard Library):** Used in `ReadingListManager`'s `__ensure_file_exists` to check if the `reading_lists.txt` file exists.
+*   **`Flask`:** `self.app.route` handles viewing and removing from the reading list. `session` retrieves the current user. `flash` displays messages. `redirect` and `url_for` manage navigation. `render_template` displays the reading list.
+*   **Jinja2:** Used in `reading_list.html` to iterate through and display books in the reading list, and to provide a form for removing books.
+
+---
+
+**Passed Test Case: `test_view_book_details`**
+
+**Key Functionality:** Allows logged-in users to view comprehensive details for a specific book.
+
+**Project Code Pseudocode:**
+
+**File: `book_manager.py`**
+```pseudocode
+CLASS Book:
+    # ... (same as in test_book_search)
+
+CLASS BookManager:
+    # ... (same as in test_book_search)
+
+    METHOD get_book_by_title(title: STRING) -> Book:
+        FOR EACH book IN self.__books:
+            IF book.get_title() == title:
+                RETURN book
+        RETURN None
+
+**File: `main.py`**
+```pseudocode
+CLASS Main:
+    # ... (initialization of Flask app, file paths, managers)
+
+    METHOD setup_routes():
+        # ...
+
+        @self.app.route('/book_details/<path:book_title>')
+        FUNCTION book_details(book_title):
+            IF 'username' NOT IN session:
+                flash('Please log in to view book details.', 'error')
+                RETURN redirect(url_for('login'))
+
+            SET book = self.book_manager.get_book_by_title(book_title)
+            RETURN render_template('book_details.html', book=book)
+
+        # ...
+
+**File: `templates/book_details.html`**
+```html
+{% extends "base.html" %}
+
+{% block title %}{{ book.get_title() }}{% endblock %}
+
+{% block content %}
+    {% if book %}
+        <h2>{{ book.get_title() }}</h2>
+        <p><strong>Author:</strong> {{ book.get_author() }}</p>
+        <p><strong>Summary:</strong> {{ book.get_summary() }}</p>
+        <p><strong>Description:</strong> {{ book.get_description() }}</p>
+
+        <form method="POST" action="{{ url_for('add_to_reading_list', book_title=book.get_title()) }}">
+            <button type="submit">Add to Reading List</button>
+        </form>
+        <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+    {% else %}
+        <p>Book not found.</p>
+        <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+    {% endif %}
+{% endblock %}
+```
+
+**Special Third-Party Libraries:**
+*   **`Flask`:** `self.app.route` handles requests for book details, using a path variable `book_title`. `session` checks login status. `flash` displays messages. `redirect` and `url_for` manage navigation. `render_template` displays book details.
+*   **Jinja2:** Used in `book_details.html` to display book attributes and conditionally show content based on whether a book was found.
+
+---
+
+### 2. Summarize Test Failed or Error Cases
+
+**Failed Test Case: `test_add_book_to_reading_list`**
+
+*   **Error Analysis:** The test failed because the application returned an "info" message indicating that "The Great Adventure" was *already* in the user's reading list, instead of a "success" message for adding it. This happened because the `reading_lists.txt` file, which serves as the persistent storage for reading lists, already contained the entry "user1|The Great Adventure" at the start of the test. The `ReadingListManager.add_to_reading_list` method correctly identified the existing entry and returned `False`, leading the Flask route to flash the "already in list" message.
+
+*   **Guidance for Project Development:**
+    When designing features that interact with persistent data, especially for operations like "add" where uniqueness is a constraint, ensure that the initial state of the data is carefully considered. If a feature should only succeed when an item is *not* present, the system must reliably check for existence first. The current implementation correctly handles the "already exists" scenario by returning `False` and flashing an appropriate 'info' message. This is good design for user feedback. Developers should ensure that any UI elements or subsequent actions correctly reflect this "already exists" state, rather than always assuming a successful addition.
+
+**Failed Test Case: `test_local_data_storage`**
+
+*   **Error Analysis:** The test failed because the assertion `self.assertNotIn("The Great Adventure", self.driver.page_source)` incorrectly flagged the presence of the book title. While the book "The Great Adventure" was successfully removed from the displayed list of books, the flash message `"'The Great Adventure' removed from your reading list."` was still present in the overall page source. The assertion, being too broad, caught the book title within this confirmation message, leading to a false negative. The underlying project code for removing the book from the reading list (`ReadingListManager.remove_from_reading_list`) and updating the display appears to function correctly.
+
+*   **Guidance for Project Development:**
+    When implementing features that modify data and then display a confirmation or updated view, pay close attention to the distinction between the *data itself* and *messages about the data*. For instance, after removing an item, the system should clearly reflect its absence in the primary display area (e.g., the list of items). Simultaneously, a confirmation message (like a flash message) is valuable for user feedback. Developers should ensure that these two aspects are distinct and that the UI accurately represents the current state of the data, separate from any transient informational messages. This avoids ambiguity and ensures that users can clearly see the outcome of their actions.
+
+
+#_#architecture_feedback#_#
+Here's an analysis and improvement suggestions for the BookWorm Search project:
+
+1.  **Overall Evaluation:**
+    *   **Strengths:**
+        *   **Implementation:** The project uses a clear, modular structure with separate classes (`AuthManager`, `BookManager`, `ReadingListManager`) for distinct functionalities, which is good for organization. Flask is a suitable lightweight framework for this project's scope. The `__ensure_file_exists` method in each manager is a good practice for robustness.
+        *   **UI:** The UI design, as described and implemented in the templates, provides all the necessary forms and displays for the core functionalities (registration, login, dashboard, book details, reading list). The use of flash messages provides good feedback to the user.
+        *   **Data Structures:** The `User` and `Book` classes are well-defined with appropriate attributes and getter methods, encapsulating their data. The manager classes effectively interact with these data structures.
+    *   **Weaknesses:**
+        *   **Implementation:**
+            *   **File I/O Performance:** Repeatedly opening, reading, and writing entire text files for every operation (e.g., `login_user`, `register_user`, `add_to_reading_list`, `remove_from_reading_list`) can become inefficient as the number of users or books grows. While not a "scalability" concern in the database sense, it impacts performance even for moderately sized text files.
+            *   **Data Reloading:** `BookManager` loads all books into memory once (`self.__books = self.load_books()`). This is efficient for searching, but if `books.txt` were to change externally during runtime, the `BookManager` instance would not reflect those changes without being reinitialized or having a `reload_books` method. This isn't a critical flaw given the current scope but is a design consideration.
+            *   **Error Handling:** While file existence is checked, other file I/O errors (e.g., permission issues, file corruption leading to malformed lines) are not explicitly handled, which could cause the application to crash.
+        *   **UI:**
+            *   **Book Details Navigation:** After adding a book to the reading list, the user is redirected back to the book details page. While functional, it might be more intuitive to offer an option to go directly to the reading list or back to the dashboard.
+            *   **Reading List Removal:** The "Remove" button on the reading list page immediately triggers a POST request. There's no confirmation step, which could lead to accidental removals.
+        *   **Data Storage:**
+            *   **Data Integrity:** The current file-based storage lacks built-in mechanisms for data integrity. For example, if a book title changes in `books.txt`, it won't automatically update in `reading_lists.txt`, leading to broken links in reading lists.
+            *   **Concurrency:** If multiple users (or processes) try to write to the same file simultaneously, it could lead to data corruption or race conditions. While not explicitly handled, this is a general weakness of simple file I/O for multi-user applications.
+
+2.  **Specific Problem Areas:**
+
+    *   **Problem 1:** Inefficient file I/O for frequent operations.
+        *   **Explanation:** Operations like `login_user`, `register_user`, `add_to_reading_list`, and `remove_from_reading_list` involve reading the entire file, processing it, and potentially rewriting it. For `AuthManager` and `ReadingListManager`, this happens on almost every user interaction.
+        *   **Suggestions:** For `AuthManager` and `ReadingListManager`, consider loading the entire content of `users.txt` and `reading_lists.txt` into memory (e.g., into a dictionary for users, or a dictionary of lists for reading lists) upon initialization. This would make read operations (like `login_user`, `get_user`, `get_reading_list`, `add_to_reading_list`'s check) much faster. Writes would still require updating the in-memory structure and then rewriting the file, but reads would be significantly optimized. A `save_data` method could be called periodically or on application shutdown.
+
+    *   **Problem 2:** Lack of data integrity between `books.txt` and `reading_lists.txt`.
+        *   **Explanation:** `reading_lists.txt` stores book titles as strings. If a book's title in `books.txt` is ever modified, entries in `reading_lists.txt` referencing the old title will become invalid, leading to "Book not found" errors when trying to display them.
+        *   **Suggestions:** While we are not using databases, a simple improvement would be to use a unique identifier (like an ISBN or a generated ID) for books instead of the title in `reading_lists.txt`. This ID would be stored in `books.txt` alongside the title. This way, if a title changes, the ID remains constant, and the link in `reading_lists.txt` remains valid.
+
+    *   **Problem 3:** No explicit error handling for malformed data in text files.
+        *   **Explanation:** If a line in `users.txt`, `books.txt`, or `reading_lists.txt` doesn't conform to the expected `part1|part2|...` format (e.g., missing a delimiter, too many parts), the `split('|')` operation or subsequent indexing could raise an `IndexError`, crashing the application.
+        *   **Suggestions:** Add `try-except` blocks around `line.strip().split('|')` and subsequent data access (e.g., `parts[0]`, `parts[1]`) in `AuthManager.login_user`, `AuthManager.get_user`, `BookManager.load_books`, and `ReadingListManager.get_reading_list`. If a line is malformed, it can be logged and skipped, preventing a crash.
+
+    *   **Problem 4:** User experience for adding/removing books.
+        *   **Explanation:** After adding a book, the user is returned to the book details page. After removing a book, the user is returned to the reading list page. While functional, there's no immediate option to navigate elsewhere.
+        *   **Suggestions:**
+            *   On the `book_details.html` page, after adding a book, perhaps add a link like "Go to My Reading List" next to "Back to Dashboard".
+            *   For removing a book, consider adding a JavaScript-based confirmation dialog before submitting the form to prevent accidental removals.
+
+3.  **Architecture Enhancements:**
+
+    *   **Implementation:**
+        *   **Flask is appropriate:** Yes, Flask is perfectly suitable for this project's size and requirements. It provides the necessary routing, templating, and request handling without unnecessary overhead.
+        *   **Data Loading Strategy:** As suggested in "Specific Problems," for `AuthManager` and `ReadingListManager`, load data into memory on initialization to reduce repeated file I/O. This would mean these managers hold the parsed data (e.g., a dictionary of users, a dictionary mapping usernames to lists of book titles) and only write back to the file when a change occurs (e.g., `register_user`, `add_to_reading_list`, `remove_from_reading_list`). This would significantly improve responsiveness.
+        *   **Centralized File Management:** While each manager handles its own file, a slightly more robust approach could be a single "DataStore" class that manages all file interactions, ensuring consistency and potentially handling locking if concurrency were a concern (though for this project's scope, it's less critical).
+
+    *   **UI Design:**
+        *   **Dashboard Book Display:** Currently, the dashboard displays all books if no query is present. This could become unwieldy with many books.
+        *   **Suggestions:** Implement pagination or a "load more" feature for the dashboard if the number of books is expected to grow beyond a handful. For this project's current scale, it's acceptable, but it's a common UI improvement.
+
+    *   **Data Storage:**
+        *   **`books.txt`:**
+            *   **Problem:** Lack of a unique identifier for books.
+            *   **Suggestions:** Add a unique ID (e.g., a simple integer ID or a UUID) to each book entry in `books.txt`.
+                *   Example: `1|The Great Adventure|Alice Wonderland|A thrilling journey through mystical lands.|Join Alice Wonderland...`
+        *   **`reading_lists.txt`:**
+            *   **Problem:** Stores book titles, which are not stable identifiers.
+            *   **Suggestions:** Change `reading_lists.txt` to store `username|book_id` instead of `username|book_title`. This requires adding a book ID to `books.txt` first.
+                *   Example: `user1|1` (where '1' is the ID for "The Great Adventure")
+        *   **`users.txt`**: Covered all necessary data.
+
+    *   **Data Structures:**
+        *   **Book Class:**
+            *   **Suggestions:** Add an `id` attribute to the `Book` class to store the unique identifier.
+            ```python
+            class Book:
+                def __init__(self, id: str, title: str, author: str, summary: str, description: str):
+                    self.__id = id # New attribute
+                    self.__title = title
+                    self.__author = author
+                    self.__summary = summary
+                    self.__description = description
+
+                def get_id(self) -> str: # New getter
+                    return self.__id
+                # ... (existing getters)
+            ```
+        *   **BookManager:**
+            *   **Suggestions:** Update `load_books` to parse the new ID. Update `get_book_by_title` (or add `get_book_by_id`) to use the ID for retrieval.
+        *   **ReadingListManager:**
+            *   **Suggestions:** Update `add_to_reading_list`, `get_reading_list`, and `remove_from_reading_list` to work with `book_id` instead of `book_title`. This would require passing the `book_id` from the `main.py` routes.
+        *   **AuthManager, User, Main:** These classes are well-structured for their current responsibilities and don't require significant changes based on the identified issues.
+
+
+#_#task_plan_feedback#_#
+Here's the feedback on the provided task plan, keeping in mind the project context, unit test results, and the specified constraints:
+
+### 1. Overall Evaluation:
+
+*   **Strengths:**
+    *   **Comprehensive Coverage:** The task plan effectively covers all key areas required for a functional web application: user authentication, book management, reading list management, and the user interface (HTML templates).
+    *   **Clear File Structure:** The logical breakdown into `auth.py`, `book_manager.py`, `reading_list_manager.py`, and `main.py` (along with data files and templates) is well-defined and promotes modularity.
+    *   **Actionable Tasks:** The task list directly maps to the files and templates, making it clear what needs to be created or implemented.
+    *   **Appropriate Detail for Classes/Methods:** The "Logic Analysis" provides a good level of detail for each class and its methods, outlining their responsibilities and expected inputs/outputs.
+    *   **Shared Knowledge Defined:** Important shared aspects like file paths, delimiters, and session management are clearly articulated, which is crucial for consistency.
+
+*   **Weaknesses:**
+    *   **Limited Error/Edge Case Handling:** While "Error Handling" is mentioned in "Shared Knowledge," specific tasks or details on *how* errors (e.g., file not found, malformed data in text files, empty search queries) will be handled are not explicitly outlined in the "Logic Analysis" or "Task list."
+    *   **Implicit Data Management:** The plan relies heavily on direct file I/O for data. While acceptable for a small project without a database, the implications for concurrent access or data corruption are not discussed (though this is outside the scope of "scalability" as per the prompt, it touches on data integrity).
+
+### 2. Specific Areas for Improvement:
+
+*   **Missing Features:**
+    *   The unit test `test_add_book_to_reading_list` failed because "The Great Adventure" was already in `user1`'s reading list. While the application correctly handled this by flashing an "info" message, the task plan doesn't explicitly mention the requirement to handle *duplicate* additions to the reading list. The `add_to_reading_list` method's description says "false if already added," but the UI feedback mechanism (info vs. success flash) isn't detailed in the `main.py` route description. This is a minor clarification rather than a missing feature.
+    *   Similarly, the `remove_from_reading_list` method's description states "Returns true on success," but doesn't explicitly mention the behavior if the book is *not found* in the reading list (the current code returns `False` and flashes an 'error' message, which is good, but not explicitly in the plan).
+
+*   **Unclear Tasks:**
+    *   **Data File Initialization/Reset:** The `__ensure_file_exists` methods in `AuthManager`, `BookManager`, and `ReadingListManager` create empty files if they don't exist. However, the plan doesn't explicitly address how these files are initially populated with *seed data* (like `books.txt` and initial users in `users.txt`). While the files are provided, the plan should ideally mention a task for "Populating initial data files" or "Seed data creation" to ensure the application has content to work with from the start. This is especially relevant for testing.
+    *   **Input Validation:** The plan mentions "Error Handling" generally, but specific input validation (e.g., username/password length, special characters, empty fields) for registration and login forms is not detailed. While Flask's `required` attribute in HTML helps, server-side validation is crucial.
+    *   **`dashboard()` route logic:** The description states "Handles GET and POST requests for the Dashboard Page (FR3, FR4)." However, the current implementation only handles GET requests for search. If POST requests are intended, their purpose needs clarification. (Based on the code, it's currently GET only for search).
+
+*   **Task Breakdown:**
+    *   The tasks are currently at a file/template level. For better workflow, some could be broken down further into functional units. For example, `auth.py` could be "Implement User class," "Implement AuthManager (registration)," "Implement AuthManager (login)," etc. However, for a small project, the current granularity is acceptable if the team is experienced.
+
+*   **Dependencies:**
+    *   The dependencies are implicitly understood (e.g., `main.py` depends on all manager classes, templates depend on `base.html`). However, explicitly stating them could improve workflow. For instance:
+        *   `auth.py` (User, AuthManager) -> `main.py` (login, register routes) -> `templates/login.html`, `templates/registration.html`
+        *   `book_manager.py` (Book, BookManager) -> `main.py` (dashboard, book_details routes) -> `templates/dashboard.html`, `templates/book_details.html`
+        *   `reading_list_manager.py` (ReadingListManager) -> `main.py` (add_to_reading_list, reading_list, remove_from_reading_list routes) -> `templates/book_details.html`, `templates/reading_list.html`
+
+### 3. Suggested Enhancements:
+
+*   **Prioritization:**
+    1.  **`templates/base.html`:** Essential for consistent UI across all pages.
+    2.  **`auth.py` (User, AuthManager):** Core for user management.
+    3.  **`templates/registration.html`, `templates/login.html`:** UI for authentication.
+    4.  **`main.py` (register, login, logout routes):** Connects authentication logic to UI.
+    5.  **`book_manager.py` (Book, BookManager):** Manages book data.
+    6.  **`templates/dashboard.html`:** Displays books and search.
+    7.  **`main.py` (dashboard route):** Connects book display/search to UI.
+    8.  **`templates/book_details.html`:** Displays individual book info.
+    9.  **`main.py` (book_details route):** Connects book details to UI.
+    10. **`reading_list_manager.py` (ReadingListManager):** Manages reading lists.
+    11. **`templates/reading_list.html`:** Displays reading list.
+    12. **`main.py` (add_to_reading_list, reading_list, remove_from_reading_list routes):** Connects reading list logic to UI.
+    13. **Initial Data Population:** A separate task to ensure `users.txt`, `books.txt`, `reading_lists.txt` have initial data for testing and demonstration.
+
+*   **Clarity:**
+    *   Add a sub-task under `main.py` for "Implement server-side input validation for registration and login forms."
+    *   Clarify the expected behavior and flash messages for edge cases in `add_to_reading_list` (e.g., book already exists) and `remove_from_reading_list` (e.g., book not found).
+    *   Add a task for "Initial data file population" to ensure `users.txt`, `books.txt`, and `reading_lists.txt` are set up with sample data.
+
+*   **Feature Clarification:**
+    *   For `dashboard()` route, explicitly state that it handles *search queries* via GET requests and displays all books if no query is present.
+    *   For `book_details()` route, clarify that it also includes the "Add to Reading List" functionality.
+
+*   **Task Grouping:**
+    *   Consider grouping tasks by feature area (e.g., "Authentication Feature," "Book Search Feature," "Reading List Feature") to provide a higher-level view of progress. Within these groups, the current file-level tasks can serve as sub-tasks.
+
+*   **Additional Considerations:**
+    *   **File I/O Robustness:** While not a scalability concern, consider adding a note about potential issues if multiple users try to write to the same file simultaneously (though for a small project, this might be out of scope). The current approach of rewriting the entire file in `remove_from_reading_list` could be inefficient for very large files, but acceptable for this project size.
+    *   **URL Encoding:** The `book_title` in routes like `/book_details/<path:book_title>` and `/add_to_reading_list/<path:book_title>` will be URL-encoded. The plan could briefly mention this, though Flask handles it well.

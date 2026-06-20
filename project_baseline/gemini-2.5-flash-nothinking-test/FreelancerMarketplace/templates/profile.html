@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+    <h2>Edit Your Profile</h2>
+    {% if message %}
+        <p class="message {{ msg_type }}">{{ message }}</p>
+    {% endif %}
+    <form action="{{ url_for('profile') }}" method="post">
+        <div>
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" value="{{ user.username }}" required>
+        </div>
+        <div>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" value="{{ user.email }}" required>
+        </div>
+        <div>
+            <button type="submit">Update Profile</button>
+        </div>
+    </form>
+    <p><a href="{{ url_for('home') }}">Back to Home</a></p>
+{% endblock %}

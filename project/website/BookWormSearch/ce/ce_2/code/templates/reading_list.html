@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}My Reading List{% endblock %}
+
+{% block content %}
+    <h2>My Reading List</h2>
+    {% if reading_list_books %}
+        <ul>
+            {% for book in reading_list_books %}
+                <li>
+                    <div>
+                        <strong><a href="{{ url_for('book_details', book_title=book.get_title()) }}">{{ book.get_title() }}</a></strong> by {{ book.get_author() }}
+                    </div>
+                    <form method="POST" action="{{ url_for('remove_from_reading_list', book_title=book.get_title()) }}">
+                        <button type="submit">Remove</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Your reading list is empty.</p>
+    {% endif %}
+    <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+{% endblock %}

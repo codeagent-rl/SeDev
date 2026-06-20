@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <h2>Explore Cultures</h2>
+    
+    <div class="search-bar">
+        <form method="GET" action="{{ url_for('dashboard') }}">
+            <input type="text" name="search" placeholder="Search cultures or facts..." value="{{ search_query }}">
+            <button type="submit" class="btn">Search</button>
+        </form>
+    </div>
+
+    <div class="culture-grid">
+        {% for culture in cultures %}
+            <div class="culture-card">
+                <img src="{{ culture.thumbnail }}" alt="{{ culture.name }}">
+                <h3><a href="{{ url_for('culture_details', culture_id=culture.id) }}">{{ culture.name }}</a></h3>
+                <p>{{ culture.description | truncate(150, true) }}</p>
+                <a href="{{ url_for('culture_details', culture_id=culture.id) }}" class="btn btn-small">View Details</a>
+            </div>
+        {% else %}
+            <p>No cultures found matching your search.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

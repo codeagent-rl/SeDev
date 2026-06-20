@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+    <h2>Welcome, {{ username }}!</h2>
+
+    <h3>Find Freelancers</h3>
+    <form action="{{ url_for('search_freelancers') }}" method="get">
+        <div>
+            <label for="query">Search by Freelancer Name:</label>
+            <input type="text" id="query" name="query" placeholder="e.g., Alice Smith">
+        </div>
+        <div>
+            <button type="submit">Search Freelancers</button>
+        </div>
+    </form>
+
+    <h3>Manage Your Work</h3>
+    <ul>
+        <li><a href="{{ url_for('manage_projects') }}"><button>Manage All Projects</button></a></li>
+        <li><a href="{{ url_for('profile') }}"><button>Edit Your Profile</button></a></li>
+    </ul>
+{% endblock %}

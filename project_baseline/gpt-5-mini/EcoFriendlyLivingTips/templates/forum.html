@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h2>Community Forum</h2>
+  <section class="submit">
+    <h3>New Post</h3>
+    <form method="post" action="{{ url_for('forum') }}">
+      <label>Title</label>
+      <input type="text" name="title" required>
+      <label>Content</label>
+      <textarea name="content" rows="5" required></textarea>
+      <button type="submit">Post</button>
+    </form>
+  </section>
+  <section class="list">
+    <h3>Discussions</h3>
+    {% if posts %}
+      {% for p in posts|reverse %}
+        <div class="post">
+          <h4>{{ p.title }}</h4>
+          <p>{{ p.content }}</p>
+          <div class="meta">Posted by {{ p.author }} at {{ p.timestamp }}</div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No posts yet. Start a discussion!</p>
+    {% endif %}
+  </section>
+{% endblock %}

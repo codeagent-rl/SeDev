@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Create Project{% endblock %}
+{% block content %}
+  <h2>Create New Project</h2>
+  <form method="post" action="{{ url_for('create_project') }}">
+    <label>Project Name</label>
+    <input type="text" name="name" value="{{ name or '' }}" required>
+    <label>Description</label>
+    <textarea name="description">{{ description or '' }}</textarea>
+    <label>Assign Freelancer</label>
+    <select name="freelancer_id" required>
+      <option value="">-- Select Freelancer --</option>
+      {% for f in freelancers %}
+        <option value="{{ f.id }}">{{ f.name }} - {{ f.skills }}</option>
+      {% endfor %}
+    </select>
+    <div class="form-actions">
+      <button type="submit">Create Project</button>
+      <a class="button-link" href="{{ url_for('projects') }}">Back to Projects</a>
+    </div>
+  </form>
+{% endblock %}

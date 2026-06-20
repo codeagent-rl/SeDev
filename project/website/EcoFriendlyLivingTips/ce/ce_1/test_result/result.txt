@@ -1,0 +1,867 @@
+#_#unit_test_result#_#
+{'category': 'website', 'project_name': 'ce_1', 'passed': 9, 'failed': 0, 'errors': 1, 'total': 10, 'output': 'test_access_and_add_resources (testcode.TestEcoFriendlyApp.test_access_and_add_resources) ... ok\ntest_contact_support (testcode.TestEcoFriendlyApp.test_contact_support) ... ok\ntest_navigate_to_registration (testcode.TestEcoFriendlyApp.test_navigate_to_registration) ... ok\ntest_participate_in_forum (testcode.TestEcoFriendlyApp.test_participate_in_forum) ... ERROR\ntest_profile_management (testcode.TestEcoFriendlyApp.test_profile_management) ... ok\ntest_user_login (testcode.TestEcoFriendlyApp.test_user_login) ... ok\ntest_user_logout (testcode.TestEcoFriendlyApp.test_user_logout) ... ok\ntest_user_registration (testcode.TestEcoFriendlyApp.test_user_registration) ... ok\ntest_view_and_submit_tips (testcode.TestEcoFriendlyApp.test_view_and_submit_tips) ... ok\ntest_view_introduction (testcode.TestEcoFriendlyApp.test_view_introduction) ... ok\n======================================================================\nERROR: test_participate_in_forum (testcode.TestEcoFriendlyApp.test_participate_in_forum)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File "D:\\Project\\ATEdev\\SE_main\\project\\website\\EcoFriendlyLivingTips\\ce\\ce_1\\code\\testcode.py", line 117, in test_participate_in_forum\n    self.driver.find_element(By.NAME, \'title\').send_keys("New Forum Post")\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\25929\\.conda\\envs\\mfg\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py", line 770, in find_element\n    return self.execute(Command.FIND_ELEMENT, {"using": by, "value": value})["value"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "C:\\Users\\25929\\.conda\\envs\\mfg\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py", line 384, in execute\n    self.error_handler.check_response(response)\n  File "C:\\Users\\25929\\.conda\\envs\\mfg\\Lib\\site-packages\\selenium\\webdriver\\remote\\errorhandler.py", line 232, in check_response\n    raise exception_class(message, screen, stacktrace)\nselenium.common.exceptions.NoSuchElementException: Message: no such element: Unable to locate element: {"method":"css selector","selector":"[name="title"]"}\n  (Session info: chrome=145.0.7632.109); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception\nStacktrace:\nSymbols not available. Dumping unresolved backtrace:\n\t0x7ff747884435\n\t0x7ff747884490\n\t0x7ff74761d49d\n\t0x7ff7476782fe\n\t0x7ff74767860c\n\t0x7ff7476c8b67\n\t0x7ff7476c5728\n\t0x7ff747668e38\n\t0x7ff747669d23\n\t0x7ff747b53b30\n\t0x7ff747b4e3b8\n\t0x7ff747b6e72a\n\t0x7ff7478a07e5\n\t0x7ff7478a978c\n\t0x7ff74788d794\n\t0x7ff74788d946\n\t0x7ff747873457\n\t0x7ffac7a6e8d7\n\t0x7ffac8fcc40c\n----------------------------------------------------------------------\nRan 10 tests in 51.417s\nFAILED (errors=1)\n'}
+
+
+#_#code_feedback#_#
+### 1. Summarize Test Pass Cases
+
+Here's a summary of the passed test cases, outlining the project's implementation in pseudocode and describing key functionalities and third-party libraries.
+
+**Passed Test Cases:**
+*   `test_access_and_add_resources`
+*   `test_contact_support`
+*   `test_navigate_to_registration`
+*   `test_profile_management`
+*   `test_user_login`
+*   `test_user_logout`
+*   `test_user_registration`
+*   `test_view_and_submit_tips`
+*   `test_view_introduction`
+
+---
+
+**1.1 `test_user_login`**
+
+**Key Functionality:** Allows users to log into the application using a username and password. Upon successful login, the user's session is established, and they are redirected to the dashboard.
+
+**Special Third-Party Libraries:**
+*   **Flask:** A micro web framework for Python, used for handling web requests, routing, and rendering templates.
+*   **session (from Flask):** Manages user sessions, storing data specific to a user across requests.
+
+**Project Code Pseudocode:**
+
+**`main.py` (Login Logic)**
+```pseudocode
+CLASS DataManager:
+    FUNCTION read_data(filename):
+        IF NOT FILE_EXISTS(filename) THEN
+            RETURN EMPTY_LIST
+        END IF
+        OPEN filename IN READ_MODE AS f:
+            lines = READ_ALL_LINES(f)
+        RETURN LIST_OF_STRIPPED_SPLIT_LINES(lines, '|')
+
+CLASS EcoFriendlyApp:
+    FUNCTION login_user(username, password):
+        users = data_manager.read_data('users.txt')
+        FOR EACH user_data IN users:
+            IF user_data[0] IS EQUAL TO username AND user_data[1] IS EQUAL TO password THEN
+                RETURN TRUE
+            END IF
+        END FOR
+        RETURN FALSE
+
+@app.route('/login', methods=['GET', 'POST'])
+FUNCTION login():
+    IF REQUEST_METHOD IS 'POST' THEN
+        username = GET_FORM_DATA('username')
+        password = GET_FORM_DATA('password')
+        IF eco_app.login_user(username, password) THEN
+            SET_SESSION_VARIABLE('username', username)
+            REDIRECT_TO_URL_FOR('dashboard')
+        ELSE
+            RENDER_TEMPLATE('login.html', error='Invalid username or password')
+        END IF
+    END IF
+    RENDER_TEMPLATE('login.html')
+
+@app.route('/')
+FUNCTION index():
+    IF 'username' IN SESSION THEN
+        REDIRECT_TO_URL_FOR('dashboard')
+    END IF
+    REDIRECT_TO_URL_FOR('login')
+```
+
+**`users.txt` (Data Structure)**
+```
+username|password|email|bio
+```
+
+**`login.html` (User Interface)**
+```html
+<form action="/login" method="post">
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username" required>
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password" required>
+    <button type="submit">Login</button>
+</form>
+<p>Don't have an account? <a href="/register">Register here</a></p>
+{% if error %}
+    <p class="error">{{ error }}</p>
+{% endif %}
+{% if message %}
+    <p class="message">{{ message }}</p>
+{% endif %}
+```
+
+---
+
+**1.2 `test_navigate_to_registration`**
+
+**Key Functionality:** Provides a link on the login page to navigate to the user registration page.
+
+**Special Third-Party Libraries:**
+*   **Flask:** Used for routing and rendering templates.
+
+**Project Code Pseudocode:**
+
+**`main.py` (Registration Route)**
+```pseudocode
+@app.route('/register', methods=['GET', 'POST'])
+FUNCTION register():
+    # ... (registration logic) ...
+    RENDER_TEMPLATE('register.html') # Renders the registration form
+```
+
+**`login.html` (Navigation Link)**
+```html
+<p>Don't have an account? <a href="{{ url_for('register') }}">Register here</a></p>
+```
+
+---
+
+**1.3 `test_user_registration`**
+
+**Key Functionality:** Allows new users to register for an account by providing a username, password, and email. It checks for existing usernames and, if unique, saves the new user's details.
+
+**Special Third-Party Libraries:**
+*   **Flask:** Used for handling web requests, routing, and rendering templates.
+
+**Project Code Pseudocode:**
+
+**`main.py` (Registration Logic)**
+```pseudocode
+CLASS DataManager:
+    FUNCTION read_data(filename):
+        # ... (implementation as above) ...
+
+    FUNCTION append_data(filename, data):
+        OPEN filename IN APPEND_MODE AS f:
+            WRITE_LINE_TO_FILE(f, JOIN_WITH_PIPE(data))
+
+CLASS EcoFriendlyApp:
+    FUNCTION register_user(username, password, email):
+        users = data_manager.read_data('users.txt')
+        FOR EACH user_data IN users:
+            IF user_data[0] IS EQUAL TO username THEN
+                RETURN FALSE # Username already exists
+            END IF
+        END FOR
+        data_manager.append_data('users.txt', [username, password, email, '']) # Append new user with empty bio
+        RETURN TRUE
+
+@app.route('/register', methods=['GET', 'POST'])
+FUNCTION register():
+    IF REQUEST_METHOD IS 'POST' THEN
+        username = GET_FORM_DATA('username')
+        password = GET_FORM_DATA('password')
+        email = GET_FORM_DATA('email')
+        IF eco_app.register_user(username, password, email) THEN
+            REDIRECT_TO_URL_FOR('login', message='Registration successful! Please log in.')
+        ELSE
+            RENDER_TEMPLATE('register.html', error='Username already exists.')
+        END IF
+    END IF
+    RENDER_TEMPLATE('register.html')
+```
+
+**`users.txt` (Data Structure)**
+```
+username|password|email|bio
+```
+
+**`register.html` (User Interface)**
+```html
+<form action="/register" method="post">
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username" required>
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password" required>
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required>
+    <button type="submit">Register</button>
+</form>
+{% if error %}
+    <p class="error">{{ error }}</p>
+{% endif %}
+<p>Already have an account? <a href="/login">Login here</a></p>
+```
+
+---
+
+**1.4 `test_view_introduction`**
+
+**Key Functionality:** Displays a dashboard page to logged-in users, providing a welcome message and an introduction to the EcoFriendlyApp, along with links to main features.
+
+**Special Third-Party Libraries:**
+*   **Flask:** Used for routing and rendering templates.
+*   **session (from Flask):** Checks if a user is logged in.
+
+**Project Code Pseudocode:**
+
+**`main.py` (Dashboard Route)**
+```pseudocode
+@app.route('/dashboard')
+FUNCTION dashboard():
+    IF 'username' NOT IN SESSION THEN
+        REDIRECT_TO_URL_FOR('login')
+    END IF
+    RENDER_TEMPLATE('dashboard.html', username=SESSION_VARIABLE('username'))
+```
+
+**`dashboard.html` (User Interface)**
+```html
+<div class="navbar">
+    <!-- Navigation links -->
+</div>
+<div class="container">
+    <h1>Welcome, {{ username }}!</h1>
+    <p class="welcome-message">
+        Your hub for sustainable living. Explore tips, resources, and connect with a community dedicated to a greener planet.
+    </p>
+    <h2>About EcoFriendlyApp</h2>
+    <p>
+        EcoFriendlyApp is designed to empower individuals with the knowledge and tools to adopt a more sustainable lifestyle. ...
+    </p>
+    <div class="features">
+        <div class="feature-card">
+            <h3>Eco Tips</h3>
+            <p>Discover practical tips for sustainable living...</p>
+            <a href="/tips">View Tips</a>
+        </div>
+        <div class="feature-card">
+            <h3>Resources</h3>
+            <p>Access a curated list of external websites...</p>
+            <a href="/resources">Explore Resources</a>
+        </div>
+        <div class="feature-card">
+            <h3>Community Forum</h3>
+            <p>Engage with other eco-enthusiasts...</p>
+            <a href="/forum">Join Forum</a>
+        </div>
+    </div>
+</div>
+```
+
+---
+
+**1.5 `test_view_and_submit_tips`**
+
+**Key Functionality:** Allows logged-in users to view a list of eco-friendly tips and submit new tips. Each tip includes a title, content, author, and submission date.
+
+**Special Third-Party Libraries:**
+*   **Flask:** Used for routing, handling form submissions, and rendering templates.
+*   **uuid:** Generates unique identifiers for new tips.
+*   **datetime:** Records the submission timestamp for tips.
+
+**Project Code Pseudocode:**
+
+**`main.py` (Tips Logic)**
+```pseudocode
+CLASS DataManager:
+    FUNCTION read_data(filename):
+        # ... (implementation as above) ...
+    FUNCTION append_data(filename, data):
+        # ... (implementation as above) ...
+
+CLASS EcoFriendlyApp:
+    FUNCTION get_all_tips():
+        tips_data = data_manager.read_data('tips.txt')
+        tips_list = EMPTY_LIST
+        FOR EACH tip_data IN tips_data:
+            IF LENGTH(tip_data) IS 5 THEN
+                ADD_TO_LIST(tips_list, {
+                    'id': tip_data[0],
+                    'title': tip_data[1],
+                    'content': tip_data[2],
+                    'author': tip_data[3],
+                    'date': tip_data[4]
+                })
+            END IF
+        END FOR
+        RETURN tips_list
+
+    FUNCTION submit_new_tip(title, content, author):
+        tip_id = GENERATE_UUID_STRING()
+        date = GET_CURRENT_DATETIME_FORMATTED("%Y-%m-%d %H:%M:%S")
+        data_manager.append_data('tips.txt', [tip_id, title, content, author, date])
+        RETURN TRUE
+
+@app.route('/tips')
+FUNCTION tips():
+    IF 'username' NOT IN SESSION THEN
+        REDIRECT_TO_URL_FOR('login')
+    END IF
+    all_tips = eco_app.get_all_tips()
+    RENDER_TEMPLATE('tips.html', tips=all_tips)
+
+@app.route('/submit_tip', methods=['GET', 'POST'])
+FUNCTION submit_tip():
+    IF 'username' NOT IN SESSION THEN
+        REDIRECT_TO_URL_FOR('login')
+    END IF
+    IF REQUEST_METHOD IS 'POST' THEN
+        title = GET_FORM_DATA('title')
+        content = GET_FORM_DATA('content')
+        author = SESSION_VARIABLE('username')
+        IF eco_app.submit_new_tip(title, content, author) THEN
+            REDIRECT_TO_URL_FOR('tips', message='Tip submitted successfully!')
+        ELSE
+            RENDER_TEMPLATE('submit_tip.html', error='Failed to submit tip.')
+        END IF
+    END IF
+    RENDER_TEMPLATE('submit_tip.html')
+```
+
+**`tips.txt` (Data Structure)**
+```
+id|title|content|author|date
+```
+
+**`tips.html` (View Tips User Interface)**
+```html
+<div class="navbar">
+    <!-- Navigation links -->
+</div>
+<div class="container">
+    <h1>Eco-Friendly Tips</h1>
+    {% if message %}
+        <div class="message">{{ message }}</div>
+    {% endif %}
+    <a href="/submit_tip" class="add-tip-button">Submit a New Tip</a>
+    <div class="tip-list">
+        {% if tips %}
+            {% for tip in tips %}
+                <div class="tip-card">
+                    <h3>{{ tip.title }}</h3>
+                    <p>{{ tip.content }}</p>
+                    <div class="meta">
+                        Submitted by {{ tip.author }} on {{ tip.date }}
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No tips available yet. Be the first to submit one!</p>
+        {% endif %}
+    </div>
+</div>
+```
+
+**`submit_tip.html` (Submit Tip User Interface)**
+```html
+<div class="navbar">
+    <!-- Navigation links -->
+</div>
+<div class="container">
+    <h1>Submit a New Eco-Friendly Tip</h1>
+    <form action="/submit_tip" method="post">
+        <div class="form-group">
+            <label for="title">Tip Title:</label>
+            <input type="text" id="title" name="title" required>
+        </div>
+        <div class="form-group">
+            <label for="content">Tip Content:</label>
+            <textarea id="content" name="content" required></textarea>
+        </div>
+        <button type="submit">Submit Tip</button>
+    </form>
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+</div>
+```
+
+---
+
+**1.6 `test_access_and_add_resources`**
+
+**Key Functionality:** Allows logged-in users to view a list of external eco-friendly resources and add new resources. Each resource includes a title, URL, description, author, and date.
+
+**Special Third-Party Libraries:**
+*   **Flask:** Used for routing, handling form submissions, and rendering templates.
+*   **uuid:** Generates unique identifiers for new resources.
+*   **datetime:** Records the submission timestamp for resources.
+
+**Project Code Pseudocode:**
+
+**`main.py` (Resources Logic)**
+```pseudocode
+CLASS DataManager:
+    FUNCTION read_data(filename):
+        # ... (implementation as above) ...
+    FUNCTION append_data(filename, data):
+        # ... (implementation as above) ...
+
+CLASS EcoFriendlyApp:
+    FUNCTION get_all_resources():
+        resources_data = data_manager.read_data('resources.txt')
+        resources_list = EMPTY_LIST
+        FOR EACH resource_data IN resources_data:
+            IF LENGTH(resource_data) IS 6 THEN
+                ADD_TO_LIST(resources_list, {
+                    'id': resource_data[0],
+                    'title': resource_data[1],
+                    'url': resource_data[2],
+                    'description': resource_data[3],
+                    'author': resource_data[4],
+                    'date': resource_data[5]
+                })
+            END IF
+        END FOR
+        RETURN resources_list
+
+    FUNCTION add_new_resource(title, url, description, author):
+        resource_id = GENERATE_UUID_STRING()
+        date = GET_CURRENT_DATETIME_FORMATTED("%Y-%m-%d %H:%M:%S")
+        data_manager.append_data('resources.txt', [resource_id, title, url, description, author, date])
+        RETURN TRUE
+
+@app.route('/resources')
+FUNCTION resources():
+    IF 'username' NOT IN SESSION THEN
+        REDIRECT_TO_URL_FOR('login')
+    END IF
+    all_resources = eco_app.get_all_resources()
+    RENDER_TEMPLATE('resources.html', resources=all_resources)
+
+@app.route('/add_resource', methods=['GET', 'POST'])
+FUNCTION add_resource():
+    IF 'username' NOT IN SESSION THEN
+        REDIRECT_TO_URL_FOR('login')
+    END IF
+    IF REQUEST_METHOD IS 'POST' THEN
+        title = GET_FORM_DATA('title')
+        url = GET_FORM_DATA('url')
+        description = GET_FORM_DATA('description')
+        author = SESSION_VARIABLE('username')
+        IF eco_app.add_new_resource(title, url, description, author) THEN
+            REDIRECT_TO_FOR('resources', message='Resource added successfully!')
+        ELSE
+            RENDER_TEMPLATE('add_resource.html', error='Failed to add resource.')
+        END IF
+    END IF
+    RENDER_TEMPLATE('add_resource.html')
+```
+
+**`resources.txt` (Data Structure)**
+```
+id|title|url|description|author|date
+```
+
+**`resources.html` (View Resources User Interface)**
+```html
+<div class="navbar">
+    <!-- Navigation links -->
+</div>
+<div class="container">
+    <h1>Eco-Friendly Resources</h1>
+    {% if message %}
+        <div class="message">{{ message }}</div>
+    {% endif %}
+    <a href="/add_resource" class="add-resource-button">Add a New Resource</a>
+    <div class="resource-list">
+        {% if resources %}
+            {% for resource in resources %}
+                <div class="resource-card">
+                    <h3><a href="{{ resource.url }}" target="_blank">{{ resource.title }}</a></h3>
+                    <p>{{ resource.description }}</p>
+                    <div class="meta">
+                        Added by {{ resource.author }} on {{ resource.date }}
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No resources available yet. Be the first to add one!</p>
+        {% endif %}
+    </div>
+</div>
+```
+
+**`add_resource.html` (Add Resource User Interface)**
+```html
+<div class="navbar">
+    <!-- Navigation links -->
+</div>
+<div class="container">
+    <h1>Add a New Eco-Friendly Resource</h1>
+    <form action="/add_resource" method="post">
+        <div class="form-group">
+            <label for="title">Resource Title:</label>
+            <input type="text" id="title" name="title" required>
+        </div>
+        <div class="form-group">
+            <label for="url">URL:</label>
+            <input type="url" id="url" name="url" required>
+        </div>
+        <div class="form-group">
+            <label for="description">Description:</label>
+            <textarea id="description" name="description" required></textarea>
+        </div>
+        <button type="submit">Add Resource</button>
+    </form>
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+</div>
+```
+
+---
+
+**1.7 `test_profile_management`**
+
+**Key Functionality:** Allows logged-in users to view and update their profile information, including email and bio.
+
+**Special Third-Party Libraries:**
+*   **Flask:** Used for routing, handling form submissions, and rendering templates.
+*   **session (from Flask):** Retrieves the current user's username.
+
+**Project Code Pseudocode:**
+
+**`main.py` (Profile Logic)**
+```pseudocode
+CLASS DataManager:
+    FUNCTION read_data(filename):
+        # ... (implementation as above) ...
+    FUNCTION write_data(filename, data):
+        OPEN filename IN WRITE_MODE AS f:
+            FOR EACH item IN data:
+                WRITE_LINE_TO_FILE(f, JOIN_WITH_PIPE(item))
+
+CLASS EcoFriendlyApp:
+    FUNCTION get_user_profile(username):
+        users = data_manager.read_data('users.txt')
+        FOR EACH user_data IN users:
+            IF user_data[0] IS EQUAL TO username THEN
+                RETURN {'username': user_data[0], 'email': user_data[2], 'bio': user_data[3]}
+            END IF
+        END FOR
+        RETURN NULL
+
+    FUNCTION update_user_profile(username, email, bio):
+        users = data_manager.read_data('users.txt')
+        updated_users = EMPTY_LIST
+        found = FALSE
+        FOR EACH user_data IN users:
+            IF user_data[0] IS EQUAL TO username THEN
+                ADD_TO_LIST(updated_users, [username, user_data[1], email, bio]) # Update email and bio
+                found = TRUE
+            ELSE
+                ADD_TO_LIST(updated_users, user_data)
+            END IF
+        END FOR
+        IF found THEN
+            data_manager.write_data('users.txt', updated_users)
+        END IF
+        RETURN found
+
+@app.route('/profile', methods=['GET', 'POST'])
+FUNCTION profile():
+    IF 'username' NOT IN SESSION THEN
+        REDIRECT_TO_URL_FOR('login')
+    END IF
+    username = SESSION_VARIABLE('username')
+    user_profile = eco_app.get_user_profile(username)
+    IF REQUEST_METHOD IS 'POST' THEN
+        email = GET_FORM_DATA('email')
+        bio = GET_FORM_DATA('bio')
+        IF eco_app.update_user_profile(username, email, bio) THEN
+            RENDER_TEMPLATE('profile.html', user=eco_app.get_user_profile(username), message='Profile updated successfully!')
+        ELSE
+            RENDER_TEMPLATE('profile.html', user=user_profile, error='Failed to update profile.')
+        END IF
+    END IF
+    RENDER_TEMPLATE('profile.html', user=user_profile)
+```
+
+**`users.txt` (Data Structure)**
+```
+username|password|email|bio
+```
+
+**`profile.html` (User Interface)**
+```html
+<div class="navbar">
+    <!-- Navigation links -->
+</div>
+<div class="container">
+    <h1>User Profile</h1>
+    {% if message %}
+        <div class="message">{{ message }}</div>
+    {% endif %}
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <div class="profile-info">
+        <p><strong>Username:</strong> {{ user.username }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Bio:</strong> {{ user.bio if user.bio else 'No bio provided yet.' }}</p>
+    </div>
+
+    <div class="edit-profile-form">
+        <h2>Update Profile</h2>
+        <form action="/profile" method="post">
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" value="{{ user.email }}" required>
+            </div>
+            <div class="form-group">
+                <label for="bio">Bio:</label>
+                <textarea id="bio" name="bio">{{ user.bio }}</textarea>
+            </div>
+            <button type="submit">Update Profile</button>
+        </form>
+    </div>
+</div>
+```
+
+---
+
+**1.8 `test_user_logout`**
+
+**Key Functionality:** Allows a logged-in user to log out of the application, clearing their session and redirecting them to the login page.
+
+**Special Third-Party Libraries:**
+*   **Flask:** Used for routing and session management.
+*   **session (from Flask):** Removes the user's session data.
+
+**Project Code Pseudocode:**
+
+**`main.py` (Logout Logic)**
+```pseudocode
+@app.route('/logout')
+FUNCTION logout():
+    REMOVE_SESSION_VARIABLE('username') # Clear username from session
+    REDIRECT_TO_URL_FOR('login', message='You have been logged out.')
+```
+
+---
+
+**1.9 `test_contact_support`**
+
+**Key Functionality:** Provides a contact form for logged-in users to submit support tickets with a subject and message. The submitted tickets are saved to a file.
+
+**Special Third-Party Libraries:**
+*   **Flask:** Used for routing, handling form submissions, and rendering templates.
+*   **uuid:** Generates unique identifiers for support tickets.
+*   **datetime:** Records the submission timestamp for tickets.
+
+**Project Code Pseudocode:**
+
+**`main.py` (Contact Support Logic)**
+```pseudocode
+CLASS DataManager:
+    FUNCTION append_data(filename, data):
+        # ... (implementation as above) ...
+
+CLASS EcoFriendlyApp:
+    FUNCTION submit_contact_form(user, subject, message):
+        ticket_id = GENERATE_UUID_STRING()
+        date = GET_CURRENT_DATETIME_FORMATTED("%Y-%m-%d %H:%M:%S")
+        data_manager.append_data('support_tickets.txt', [ticket_id, user, subject, message, date])
+        RETURN TRUE
+
+@app.route('/contact', methods=['GET', 'POST'])
+FUNCTION contact():
+    IF 'username' NOT IN SESSION THEN
+        REDIRECT_TO_URL_FOR('login')
+    END IF
+    IF REQUEST_METHOD IS 'POST' THEN
+        subject = GET_FORM_DATA('subject')
+        message = GET_FORM_DATA('message')
+        user = SESSION_VARIABLE('username')
+        IF eco_app.submit_contact_form(user, subject, message) THEN
+            RENDER_TEMPLATE('contact.html', message='Your message has been sent to support!')
+        ELSE
+            RENDER_TEMPLATE('contact.html', error='Failed to send message.')
+        END IF
+    END IF
+    RENDER_TEMPLATE('contact.html')
+```
+
+**`support_tickets.txt` (Data Structure - implicitly created and appended to)**
+```
+ticket_id|user|subject|message|date
+```
+
+**`contact.html` (User Interface)**
+```html
+<div class="navbar">
+    <!-- Navigation links -->
+</div>
+<div class="container">
+    <h1>Contact Support</h1>
+    {% if message %}
+        <div class="message">{{ message }}</div>
+    {% endif %}
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+    <form action="/contact" method="post">
+        <div class="form-group">
+            <label for="subject">Subject:</label>
+            <input type="text" id="subject" name="subject" required>
+        </div>
+        <div class="form-group">
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" required></textarea>
+        </div>
+        <button type="submit">Submit Message</button>
+    </form>
+</div>
+```
+
+---
+
+### 2. Summarize Test Failed or Error Cases
+
+**Failed/Error Test Case:** `test_participate_in_forum`
+
+**Error Analysis:**
+The `test_participate_in_forum` test case failed with a `NoSuchElementException` when attempting to locate an input field with `name="title"` on the "Create New Post" page. Upon examining the project code, it was found that the `create_post.html` template, which is rendered for the `/create_post` route, is an exact duplicate of `submit_tip.html`. This means:
+
+1.  **Incorrect Form Action:** The form in `create_post.html` has its `action` attribute set to `{{ url_for('submit_tip') }}`, directing form submissions to the "submit tip" endpoint instead of the "create forum post" endpoint.
+2.  **Misleading UI Elements:** The page title, main heading, and submit button text ("Submit Tip") are all incorrect for a forum post creation page.
+3.  **Unexpected Element Behavior:** While the HTML for `create_post.html` *does* contain an input with `name="title"`, the `NoSuchElementException` suggests that Selenium could not find this element. This could be due to a timing issue where the element isn't fully rendered or available in the DOM when Selenium attempts to locate it, or potentially an unexpected redirect or page state that prevents the correct HTML from being fully loaded and parsed by the browser. The fundamental issue, however, is the misconfigured template.
+
+**Guidance for Solving the Issues in the Program:**
+
+The primary issue is a critical misconfiguration of the `create_post.html` template, which is preventing the forum post creation functionality from working correctly.
+
+1.  **Template Specialization:** When creating new features that involve forms (like submitting tips, adding resources, or creating forum posts), ensure that each feature has its own distinct HTML template. Avoid copying and pasting templates without thoroughly updating all relevant elements. For `create_post.html`, it must be specifically designed for forum post creation.
+    *   **File:** `D:\Project\ATEdev\SE_main\project\website\EcoFriendlyLivingTips\ce\ce_1\code\templates\create_post.html`
+    *   **Action:**
+        *   Change the `<title>` tag content to accurately reflect "Create Forum Post".
+        *   Update the `<h1>` heading to "Create a New Forum Post".
+        *   **Crucially, modify the `<form action="...">` attribute to point to the correct Flask route for creating a forum post: `action="{{ url_for('create_post') }}"`.**
+        *   Change the text of the submit `<button type="submit">` to "Create Post".
+        *   Adjust the `<label>` texts and potentially `id` attributes for the input fields (e.g., "Post Title", "Post Content") to align with forum post terminology.
+
+2.  **Robust Element Interaction:** While the template fix is paramount, if `NoSuchElementException` persists for elements that are confirmed to be in the HTML, consider implementing more robust element interaction strategies. This involves ensuring that the web page is fully loaded and elements are interactable before attempting to perform actions on them. This can be achieved through explicit waits in the test code, but it's also a good practice to ensure that server-side rendering is complete and client-side scripts (if any) are not delaying element availability.
+
+
+#_#architecture_feedback#_#
+1. **Overall Evaluation:**
+   - **Strengths:**
+     - **Implementation:** The Flask framework is appropriately used for a small web application, handling routes and rendering templates effectively. The `DataManager` class centralizes file I/O operations, promoting reusability and making data persistence logic clear. The `EcoFriendlyApp` class encapsulates business logic, separating it from the Flask routes.
+     - **UI Design:** The UI provides dedicated pages for all major functionalities (login, register, dashboard, tips, resources, forum, profile, contact). The navigation bar is consistent across authenticated pages, allowing easy access to different sections. Forms are present for all user input requirements.
+     - **Data Structures:** The `classDiagram` clearly outlines the intended data entities (User, Tip, Resource, ForumPost, SupportTicket) and their attributes, which align well with the application's features. The `EcoFriendlyApp` class acts as a central orchestrator, managing interactions with these conceptual data types via the `DataManager`.
+   - **Weaknesses:**
+     - **Implementation:** The tight coupling between the `EcoFriendlyApp` class and specific filenames (`users.txt`, `tips.txt`, etc.) within its methods makes it less flexible. The error handling in Flask routes is basic, often just rendering an error message without more robust feedback.
+     - **UI Design:** The `create_post.html` template is a direct copy of `submit_tip.html`, leading to incorrect titles, headings, form actions, and button labels, which creates a confusing user experience and breaks the forum post creation functionality. There's no visual feedback for successful actions (e.g., "Tip submitted successfully!") on some pages, only for errors.
+     - **Data Structures:** The `ForumPost` data structure in `main.py`'s `get_all_forum_posts` method has a slight mismatch with the `forum.txt` file format for replies, leading to potential data parsing issues if replies have more fields than expected. The `DataManager`'s `read_data` method assumes a simple `|` delimiter and doesn't handle potential issues like delimiters within the content itself or malformed lines gracefully.
+
+2. **Specific Problem Areas:**
+
+   - **Problem 1:** The `create_post.html` template is incorrectly configured, being a copy of `submit_tip.html`.
+     - **Suggestions:**
+       - Create a distinct `create_post.html` template.
+       - Update the `<title>` tag to "Create Forum Post - EcoFriendlyApp".
+       - Update the `<h1>` tag to "Create a New Forum Post".
+       - Change the form's `action` attribute from `action="{{ url_for('submit_tip') }}"` to `action="{{ url_for('create_post') }}"`.
+       - Change the submit button text from "Submit Tip" to "Create Post".
+       - Update the labels for input fields from "Tip Title" to "Post Title" and "Tip Content" to "Post Content".
+
+   - **Problem 2:** The `EcoFriendlyApp.get_all_forum_posts` method has an assumption about the length of reply data that might be incorrect or lead to data loss.
+     - **Suggestions:**
+       - In `EcoFriendlyApp.get_all_forum_posts`, the condition `if len(item) == 7 and item[0].startswith('reply_')` for replies is too strict. The `forum.txt` example shows replies with 5 fields (`reply_id|parent_post_id|content|author|date`). The code expects 7 fields. This should be adjusted to `if len(item) == 5 and item[0].startswith('reply_')` to correctly parse the existing reply data.
+       - The dictionary keys for replies in `get_all_forum_posts` (`'id'`, `'content'`, `'author'`, `'date'`) correctly map to the 5-field reply structure, so only the `len(item)` check needs adjustment.
+
+   - **Problem 3:** The `DataManager`'s `read_data` method is very basic and could be vulnerable to issues if data lines are malformed or contain the delimiter character within the data itself.
+     - **Suggestions:**
+       - While not using JSON, consider adding basic validation within `read_data` or the `EcoFriendlyApp` methods to check the expected number of fields after splitting, and handle cases where a line might not conform to the expected `|` delimited structure (e.g., log a warning or skip the line). This improves robustness.
+
+   - **Problem 4:** The `EcoFriendlyApp` class has hardcoded filenames within its methods, making it less modular.
+     - **Suggestions:**
+       - Pass filenames as arguments to the `EcoFriendlyApp` constructor or to the relevant methods, rather than hardcoding them (e.g., `self.data_manager.read_data(self.users_filename)`). This would make the class more reusable and testable.
+
+3. **Architecture Enhancements:**
+
+   - **Implementation:**
+     - Flask is appropriate for this project.
+     - Consider adding a simple configuration file (e.g., `config.py`) to store filenames like `users.txt`, `tips.txt`, etc., instead of hardcoding them directly in `EcoFriendlyApp` methods. This improves maintainability.
+     - Implement more specific error handling and user feedback in Flask routes beyond just rendering an `error` message. For example, flash messages could be used for success/failure notifications.
+
+   - **UI Design:**
+     - The UI can be improved by ensuring all templates are distinct and correctly reflect their purpose (e.g., fixing `create_post.html`).
+     - Implement consistent success messages across all forms (e.g., after submitting a tip, adding a resource, updating a profile). Currently, some pages show a `message` variable, while others don't explicitly use it or rely on redirects with messages.
+
+   - **Data Storage:**
+     - The local text files (`users.txt`, `tips.txt`, `resources.txt`, `forum.txt`, `support_tickets.txt`) cover all the necessary data as per the defined data structures.
+     - No additional files are needed for the current functional requirements.
+
+   - **Data Structures:**
+     - The current data structures are well-defined for the project's scope.
+     - Ensure the parsing logic in `EcoFriendlyApp` (e.g., `get_all_forum_posts`, `get_all_tips`, `get_all_resources`) strictly matches the format of the respective text files to prevent errors or misinterpretations of data. The identified issue in `get_all_forum_posts` for replies is an example of where this alignment is currently off.
+
+
+#_#task_plan_feedback#_#
+Here's the feedback on the provided task plan, incorporating the context of the codebase and unit test results:
+
+### 1. Overall Evaluation:
+
+*   **Strengths:**
+    *   The task list comprehensively covers the essential components of the application: user authentication (login, register), core functionalities (tips, resources, forum, profile, contact), UI templates, and the flat-file data storage.
+    *   The "Logic Analysis" provides a clear breakdown of classes and functions within `main.py`, which aligns well with the implemented code.
+    *   The "Shared Knowledge" section clearly outlines the architectural choices (Flask, text files for data, `DataManager` class), setting a good foundation for understanding the project's technical approach.
+    *   The tasks are generally actionable, directly mapping to files that need to be created or implemented.
+
+*   **Weaknesses:**
+    *   The plan, particularly the "Logic Analysis" for `main.py` functions, lists many functions but doesn't explicitly link them to the UI tasks or specify their exact interaction with the data files beyond a high-level description.
+    *   There's a lack of detail regarding error handling, input validation, and specific data integrity considerations for the text files.
+    *   The plan doesn't explicitly mention the creation of the `support_tickets.txt` file, although `main.py` and `submit_contact_form` rely on it.
+
+### 2. Specific Areas for Improvement:
+
+*   **Missing Features:**
+    *   The `main.py` "Logic Analysis" lists `update_profile()` as a function, but the actual Flask route is `@app.route('/profile', methods=['GET', 'POST'])` which handles both viewing and updating. The plan should clarify that `profile()` route handles the update logic.
+    *   The plan does not explicitly list `create_post.html` as a task, although it is a critical template for the forum functionality and was the source of the unit test error. It's implicitly covered by "main.py" and "forum.html" descriptions, but needs to be a distinct task.
+    *   The `support_tickets.txt` file is used by `main.py` (`submit_contact_form` and the `if __name__ == '__main__':` block), but it's not listed in the "Logic Analysis" or "Task list" for data files. This is a missing data storage component in the plan.
+
+*   **Unclear Tasks:**
+    *   **`main.py` functions:** While listed, the plan could benefit from explicitly stating which UI template each Flask route function (`index()`, `login()`, `register()`, etc.) is responsible for rendering, and what data it passes to that template. For example, `tips()` renders `tips.html` with `all_tips`.
+    *   **`forum.txt` description:** "Each line will represent a post or a reply with its ID, title, content, author, date, and associated replies." This description is slightly ambiguous. The current implementation stores posts and replies as separate lines, with replies referencing a `parent_post_id`. The description should reflect this structure more precisely (e.g., "Each line will represent either a forum post (ID, title, content, author, date) or a reply (reply_ID, parent_post_ID, content, author, date)").
+    *   **Data File Handling:** The plan mentions "careful handling of data integrity and concurrency" in "Shared Knowledge" but doesn't translate this into specific tasks for robust file operations (e.g., locking mechanisms, error recovery for corrupted files, or even basic input sanitization before writing to files). While concurrency might be out of scope, basic data validation for inputs before writing to files is crucial.
+
+*   **Task Breakdown:**
+    *   The tasks are currently file-centric. While this is fine for a small project, for better clarity, some tasks could be broken down or grouped functionally. For instance, "main.py" is a very large task.
+    *   The "Logic Analysis" for `main.py` lists many functions. It would be beneficial to group these functions by feature (e.g., "User Authentication: login_user, register_user, login(), register(), logout()").
+
+*   **Dependencies:**
+    *   The plan doesn't explicitly state dependencies. For example, `dashboard.html` depends on `login()` and `register()` being functional. `tips.html` and `resources.html` depend on `get_all_tips()` and `get_all_resources()` respectively, and their corresponding data files (`tips.txt`, `resources.txt`).
+    *   The `create_post.html` (which is currently missing as a distinct task) depends on `forum.html` for navigation and `main.py` for its route.
+
+### 3. Suggested Enhancements:
+
+*   **Prioritization:**
+    1.  **User Authentication Core:** `users.txt`, `main.py` (login_user, register_user, login(), register(), logout()), `templates/login.html`, `templates/register.html`. This forms the basic entry point.
+    2.  **Dashboard:** `templates/dashboard.html`, `main.py` (dashboard()).
+    3.  **Data Management & Display (Tips & Resources):** `tips.txt`, `resources.txt`, `main.py` (get_all_tips, submit_new_tip, get_all_resources, add_new_resource, tips(), submit_tip(), resources(), add_resource()), `templates/tips.html`, `templates/submit_tip.html`, `templates/resources.html`, `templates/add_resource.html`.
+    4.  **Forum Functionality:** `forum.txt`, `main.py` (get_all_forum_posts, create_forum_post, add_forum_reply, forum(), create_post(), reply_post(post_id)), `templates/forum.html`, **`templates/create_post.html` (add this as a new task)**.
+    5.  **Profile Management:** `main.py` (get_user_profile, update_user_profile, profile()), `templates/profile.html`.
+    6.  **Contact Support:** **`support_tickets.txt` (add this as a new task)**, `main.py` (submit_contact_form, contact()), `templates/contact.html`.
+
+*   **Clarity:**
+    *   **Add `templates/create_post.html` to the "Task list" and "Logic Analysis" with its own description.** This is critical as it was the source of the unit test error.
+    *   **Add `support_tickets.txt` to the "Task list" and "Logic Analysis" with its own description.**
+    *   For each HTML template task, explicitly mention which Flask route renders it and what data it expects.
+    *   For `main.py` functions, clarify the expected input validation (e.g., `register_user` should validate email format, `submit_new_tip` should ensure title/content are not empty).
+
+*   **Feature Clarification:**
+    *   For `profile.html`, clarify what fields are editable (currently email and bio).
+    *   For `forum.html`, explicitly state the ability to view replies and add new replies to existing posts.
+
+*   **Task Grouping:**
+    *   Consider grouping tasks by feature area (e.g., "User Management", "Content Management (Tips & Resources)", "Community Forum", "Support"). This would make the workflow clearer than just a flat list of files.
+    *   Example grouping:
+        *   **User Management:** `users.txt`, `main.py` (login_user, register_user, get_user_profile, update_user_profile, login(), register(), dashboard(), profile(), logout()), `templates/login.html`, `templates/register.html`, `templates/dashboard.html`, `templates/profile.html`.
+        *   **Content (Tips & Resources):** `tips.txt`, `resources.txt`, `main.py` (get_all_tips, submit_new_tip, get_all_resources, add_new_resource, tips(), submit_tip(), resources(), add_resource()), `templates/tips.html`, `templates/submit_tip.html`, `templates/resources.html`, `templates/add_resource.html`.
+        *   **Community Forum:** `forum.txt`, `main.py` (get_all_forum_posts, create_forum_post, add_forum_reply, forum(), create_post(), reply_post(post_id)), `templates/forum.html`, `templates/create_post.html`.
+        *   **Support:** `support_tickets.txt`, `main.py` (submit_contact_form, contact()), `templates/contact.html`.
+
+*   **Additional Considerations:**
+    *   **Input Validation:** Add explicit tasks for implementing basic input validation on all forms (e.g., ensuring required fields are not empty, URL format for resources, email format for registration/profile). This is crucial for data integrity, especially with flat-file storage.
+    *   **Error Handling in UI:** While `main.py` handles errors by passing them to templates, the plan could include a task to ensure consistent and user-friendly display of these error messages across all templates.
+    *   **File Initialization:** The `if __name__ == '__main__':` block in `main.py` ensures data files exist. This is a good practice and could be explicitly mentioned as a setup task.

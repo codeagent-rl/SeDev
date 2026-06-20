@@ -1,0 +1,5 @@
+user1|password123
+admin|adminpass
+john.doe|securepwd
+jane.smith|mypassword
+new_user|new_password

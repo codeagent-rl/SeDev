@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>我的书签</h2>
+  {% if stories %}
+    <ul class="story-list">
+      {% for s in stories %}
+        <li>
+          <h3><a href="{{ url_for('story_detail', story_id=s.id) }}">{{ s.title }}</a></h3>
+          <p><strong>文化:</strong> {{ s.culture }} | <strong>类别:</strong> {{ s.categories | join(', ') }}</p>
+          <form method="post" action="{{ url_for('bookmarks_page') }}">
+            <input type="hidden" name="story_id" value="{{ s.id }}">
+            <button type="submit">移除书签</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>你还没有书签。</p>
+  {% endif %}
+{% endblock %}

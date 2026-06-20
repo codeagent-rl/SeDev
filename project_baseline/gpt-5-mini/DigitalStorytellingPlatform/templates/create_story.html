@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-md-7">
+    <h3>{{ edit_story and '编辑故事' or '创建新故事' }}</h3>
+    <form method="post" action="{{ url_for('save_story') }}">
+      <input type="hidden" name="story_id" value="{{ edit_story.id if edit_story else '' }}">
+      <div class="mb-3">
+        <label for="title" class="form-label">故事标题</label>
+        <input type="text" class="form-control" id="title" name="title" value="{{ edit_story.title if edit_story else '' }}" required>
+      </div>
+      <div class="mb-3">
+        <label for="content" class="form-label">故事内容</label>
+        <textarea class="form-control" id="content" name="content" rows="12" required>{{ edit_story.content if edit_story else '' }}</textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">保存故事</button>
+      <a class="btn btn-secondary" href="{{ url_for('create_story') }}">创建新</a>
+    </form>
+  </div>
+
+  <div class="col-md-5">
+    <h4>我的故事</h4>
+    {% if stories %}
+      <div class="list-group">
+        {% for s in stories %}
+          <div class="list-group-item">
+            <div class="d-flex w-100 justify-content-between">
+              <h5 class="mb-1">{{ s.title }}</h5>
+              <small>{{ s.timestamp[:19].replace('T',' ') if s.timestamp }}</small>
+            </div>
+            <p class="mb-1 text-truncate" style="max-width:100%;">{{ s.content }}</p>
+            <div class="mt-2">
+              <a href="{{ url_for('create_story', story_id=s.id) }}" class="btn btn-sm btn-outline-primary">编辑</a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>您还没有创建任何故事。</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

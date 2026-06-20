@@ -1,0 +1,59 @@
+body {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  background: #f5f7fa;
+  color: #222;
+  margin: 0;
+  padding: 0;
+}
+.container {
+  max-width: 900px;
+  margin: 20px auto;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  overflow: hidden;
+  padding-bottom: 20px;
+}
+header {
+  background: #2c3e50;
+  color: #fff;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header h1 { margin: 0; font-size: 20px; }
+header h1 a { color: #fff; text-decoration: none; }
+nav a { color: #ecf0f1; margin-left: 12px; text-decoration: none; }
+nav .user { margin-right: 12px; font-weight: bold; }
+main { padding: 20px 24px; }
+footer { padding: 12px 24px; background: #fafafa; text-align: center; color: #666; font-size: 13px; }
+
+form label { display: block; margin-bottom: 10px; }
+form input[type="text"], form input[type="password"] {
+  width: 100%;
+  padding: 8px 10px;
+  box-sizing: border-box;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+}
+.actions { margin-top: 12px; }
+.actions button { padding: 8px 12px; background: #2980b9; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+.actions button[disabled] { background: #95a5a6; cursor: default; }
+.btn-link { margin-left: 12px; color: #2980b9; text-decoration: none; }
+
+.search-form { display: flex; gap: 8px; margin-bottom: 16px; }
+.search-form input { flex: 1; }
+.book-list { list-style: none; padding: 0; margin: 0; }
+.book-list li { padding: 12px; border-bottom: 1px solid #eee; }
+.book-list h4 { margin: 0 0 6px 0; }
+.book-list .meta { margin: 0 0 6px 0; color: #666; font-size: 14px; }
+.book-list .summary { color: #333; margin: 6px 0; }
+.details-link { color: #2980b9; text-decoration: none; }
+
+.flashes { margin-bottom: 12px; }
+.flash { padding: 8px 10px; border-radius: 4px; margin-bottom: 6px; }
+.flash.success { background: #e8f5e9; color: #2e7d32; }
+.flash.danger { background: #ffebee; color: #c62828; }
+.flash.warning { background: #fff8e1; color: #ff8f00; }
+.flash.info { background: #e3f2fd; color: #1565c0; }

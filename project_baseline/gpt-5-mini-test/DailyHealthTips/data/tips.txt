@@ -1,0 +1,3 @@
+1|2026-02-15|Stay Hydrated|Drink at least 8 glasses of water a day to keep your body hydrated.
+2|2026-02-16|Move Regularly|Take short walking breaks every hour to reduce sedentary harm.
+3|2026-02-17|Balanced Diet|Include a variety of vegetables and lean proteins in your meals.

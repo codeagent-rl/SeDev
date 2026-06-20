@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h3>Register</h3>
+  <form method="post" action="{{ url_for('register') }}">
+    <label>Username
+      <input type="text" name="username" value="{{ username|default('') }}" required>
+    </label>
+    <label>Password
+      <input type="password" name="password" required>
+    </label>
+    <div style="margin-top:12px;">
+      <button type="submit" class="btn">Register</button>
+      <a href="{{ url_for('login') }}" style="margin-left:12px;">Back to Login</a>
+    </div>
+  </form>
+{% endblock %}

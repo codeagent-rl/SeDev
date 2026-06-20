@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "name": "Website Redesign",
+    "description": "Redesign company website for better conversion.",
+    "freelancer_id": 2,
+    "owner": "alice"
+  },
+  {
+    "id": 2,
+    "name": "Data Pipeline",
+    "description": "Build ETL pipeline for sales data.",
+    "freelancer_id": 3,
+    "owner": "bob"
+  }
+]

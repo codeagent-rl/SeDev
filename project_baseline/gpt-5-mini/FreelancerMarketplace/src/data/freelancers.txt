@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "name": "Liam Johnson",
+    "email": "liam.j@example.com",
+    "skills": "Python, Flask",
+    "bio": "Full-stack developer with 5 years experience."
+  },
+  {
+    "id": 2,
+    "name": "Emma Williams",
+    "email": "emma.w@example.com",
+    "skills": "Design, UX",
+    "bio": "UI/UX designer creating beautiful interfaces."
+  },
+  {
+    "id": 3,
+    "name": "Noah Brown",
+    "email": "noah.b@example.com",
+    "skills": "Data Analysis, SQL",
+    "bio": "Data analyst focusing on actionable insights."
+  }
+]

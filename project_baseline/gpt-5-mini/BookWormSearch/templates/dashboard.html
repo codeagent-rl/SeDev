@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h2>仪表盘</h2>
+  <form method="get" action="{{ url_for('dashboard') }}" class="search-form">
+    <input type="text" name="q" placeholder="搜索书名、作者或关键词..." value="{{ query }}">
+    <button type="submit">搜索</button>
+  </form>
+
+  <h3>搜索结果 ({{ results|length }})</h3>
+  {% if results %}
+    <ul class="book-list">
+      {% for book in results %}
+        <li>
+          <h4><a href="{{ url_for('book_details', book_id=book.id) }}">{{ book.title }}</a></h4>
+          <p class="meta">作者: {{ book.author }}</p>
+          <p class="summary">{{ book.summary }}</p>
+          <a class="details-link" href="{{ url_for('book_details', book_id=book.id) }}">查看详情</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>未找到匹配的书籍。</p>
+  {% endif %}
+{% endblock %}

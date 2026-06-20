@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>{{ story.title }}</h2>
+  <p><strong>文化:</strong> {{ story.culture }}</p>
+  <p><strong>类别:</strong> {{ story.categories | join(', ') }}</p>
+  <p><strong>关键词:</strong> {{ story.keywords | join(', ') }}</p>
+  <h3>简介</h3>
+  <p>{{ story.summary }}</p>
+  <h3>正文</h3>
+  <p>{{ story.content }}</p>
+  <h3>文化背景</h3>
+  <p>{{ story.background }}</p>
+
+  <form method="post" action="{{ url_for('story_detail', story_id=story.id) }}">
+    {% if is_bookmarked %}
+      <button type="submit" name="action" value="remove">从书签中移除</button>
+    {% else %}
+      <button type="submit" name="action" value="add">添加到书签</button>
+    {% endif %}
+  </form>
+
+  <p><a href="{{ url_for('dashboard') }}">返回故事列表</a></p>
+{% endblock %}

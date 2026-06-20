@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Your Reading List</h2>
+
+  {% if books %}
+    <form method="post" action="{{ url_for('clear_reading_list') }}">
+      <button type="submit" class="danger">Clear Reading List</button>
+    </form>
+
+    <ul class="book-list">
+      {% for book in books %}
+        <li>
+          <h3><a href="{{ url_for('book_detail', book_id=book.id) }}">{{ book.title }}</a></h3>
+          <p class="meta">By {{ book.author }}</p>
+          <form method="post" action="{{ url_for('remove_book', book_id=book.id) }}">
+            <button type="submit">Remove</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Your reading list is empty.</p>
+    <a class="button" href="{{ url_for('dashboard') }}">Search Books</a>
+  {% endif %}
+{% endblock %}

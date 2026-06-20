@@ -1,0 +1,4 @@
+admin|admin123|admin@example.com|I am the administrator of this eco-friendly platform.
+user1|user123|user1@example.com|Passionate about sustainable living and reducing my carbon footprint.
+eco_warrior|greenlife|eco@example.com|Dedicated to promoting environmental awareness and action.
+testuser|testpass|test@example.com|A new user exploring sustainable options.

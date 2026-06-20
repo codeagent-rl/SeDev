@@ -1,0 +1,2 @@
+msg1-id-123|John Doe|john.doe@example.com|Inquiry about Eco-Tips|I have a question regarding the "Reduce Plastic Use" tip. Can you provide more details on alternatives to plastic packaging?|2023-10-27 09:00:00
+msg2-id-456|Jane Smith|jane.smith@example.com|Feedback on Forum|I love the community forum! It's a great place to share ideas. Keep up the good work!|2023-10-27 10:30:00

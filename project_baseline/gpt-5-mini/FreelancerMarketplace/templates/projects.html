@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Projects{% endblock %}
+{% block content %}
+  <h2>All Projects</h2>
+  <div class="actions">
+    <a class="button" href="{{ url_for('create_project') }}">Create New Project</a>
+    <a class="button" href="{{ url_for('home') }}">Back to Home</a>
+  </div>
+  {% if projects %}
+    <div class="list">
+      {% for p in projects %}
+        <div class="card">
+          <h4>{{ p.name }}</h4>
+          <p>{{ p.description }}</p>
+          <p><strong>Assigned Freelancer:</strong> {{ p.freelancer_name }}</p>
+          <p><strong>Project Owner:</strong> {{ p.owner_username }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No projects have been created yet.</p>
+  {% endif %}
+{% endblock %}

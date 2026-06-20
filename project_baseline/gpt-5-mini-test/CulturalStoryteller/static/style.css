@@ -1,0 +1,121 @@
+:root{
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --accent:#2c7be5;
+  --muted:#6b7280;
+  --danger:#e83e8c;
+  --success:#20c997;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:#111827;
+  line-height:1.5;
+}
+
+.container{
+  max-width:1000px;
+  margin:0 auto;
+  padding:20px;
+}
+
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+header{
+  background:linear-gradient(90deg, #fff 0%, #f3f6fb 100%);
+  border-bottom:1px solid #e6e9ef;
+}
+
+header h1{
+  margin:0;
+  font-size:1.4rem;
+}
+
+header h1 a{
+  color:var(--accent);
+  text-decoration:none;
+}
+
+nav a{
+  margin-left:12px;
+  text-decoration:none;
+  color:#374151;
+}
+
+nav .user{
+  margin-right:12px;
+  color:var(--muted);
+}
+
+footer{
+  padding:20px;
+  text-align:center;
+  color:var(--muted);
+  font-size:0.9rem;
+}
+
+.card{
+  background:var(--card);
+  border-radius:8px;
+  padding:16px;
+  box-shadow:0 1px 2px rgba(16,24,40,0.04);
+  margin-bottom:16px;
+}
+
+.auth-card{max-width:420px;margin:40px auto;padding:24px}
+
+label{display:block;margin-bottom:10px;font-size:0.95rem}
+input[type="text"], input[type="password"], select, textarea{
+  width:100%;
+  padding:8px 10px;
+  border:1px solid #e6e9ef;
+  border-radius:6px;
+  background:#fff;
+  margin-top:6px;
+}
+
+.actions{margin-top:10px;display:flex;gap:8px;align-items:center}
+button, .btn{
+  background:var(--accent);
+  color:#fff;
+  border:none;
+  padding:8px 12px;
+  border-radius:6px;
+  cursor:pointer;
+  text-decoration:none;
+}
+
+.btn-warning{
+  background:#f59e0b;
+}
+.link-btn{
+  color:var(--accent);
+  text-decoration:none;
+  margin-left:8px;
+}
+
+.dashboard-grid{display:grid;grid-template-columns:260px 1fr;gap:16px}
+.sidebar h3{margin-top:0}
+
+.stories-list{display:grid;gap:12px}
+.story{padding:12px}
+.story h3{margin:0 0 6px 0;font-size:1.1rem}
+.story .meta{color:var(--muted);font-size:0.9rem;margin-bottom:8px}
+.story .summary{color:#374151}
+
+.story-actions{margin-top:10px}
+
+.flash-messages{margin-bottom:12px}
+.flash{padding:10px;border-radius:6px;margin-bottom:6px}
+.flash.error{background:#fee2e2;color:#991b1b}
+.flash.success{background:#e6fffa;color:#065f46}
+.flash.info{background:#eef2ff;color:#3730a3}
+
+.story-detail .text{white-space:pre-wrap}

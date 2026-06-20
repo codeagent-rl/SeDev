@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - EcoConnect</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .navbar {
+            background-color: #28a745;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+        .navbar .brand {
+            font-size: 24px;
+        }
+        .navbar .user-info {
+            font-size: 16px;
+        }
+        .container {
+            padding: 20px;
+            max-width: 900px;
+            margin: 20px auto;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            color: #28a745;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            margin-top: 30px;
+        }
+        .feature-card {
+            background-color: #e6ffe6;
+            border: 1px solid #c3e6cb;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 10px;
+            width: 28%;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        .feature-card h3 {
+            color: #218838;
+            margin-bottom: 10px;
+        }
+        .feature-card p {
+            font-size: 14px;
+            color: #555;
+        }
+        .message {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 4px;
+            text-align: center;
+        }
+        .message.danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .message.info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="brand">EcoConnect</div>
+        <div>
+            <a href="{{ url_for('dashboard') }}">Introduction</a>
+            <a href="{{ url_for('view_tips') }}">Eco-Tips</a>
+            <a href="{{ url_for('view_resources') }}">Resources</a>
+            <a href="{{ url_for('view_forum') }}">Community Forum</a>
+            <a href="{{ url_for('profile') }}">Profile</a>
+            <a href="{{ url_for('contact') }}">Contact Support</a>
+        </div>
+        <div class="user-info">
+            Logged in as: <strong>{{ username }}</strong> | <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Welcome to EcoConnect, {{ username }}!</h1>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="message {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <h2>Your Hub for Sustainable Living</h2>
+        <p>EcoConnect is your personal guide to a greener lifestyle. Here, you can discover practical eco-tips, explore valuable resources, engage with a like-minded community, and manage your journey towards sustainability.</p>
+        <p>We believe that every small step makes a big difference. Join us in building a more sustainable future, one eco-friendly choice at a time.</p>
+
+        <div class="features">
+            <div class="feature-card">
+                <h3>Eco-Tips</h3>
+                <p>Find and share practical tips for sustainable living, from reducing waste to saving energy.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Resources</h3>
+                <p>Access a curated list of external resources, articles, and tools to deepen your eco-knowledge.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Community Forum</h3>
+                <p>Connect with other eco-conscious individuals, discuss ideas, and share experiences.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

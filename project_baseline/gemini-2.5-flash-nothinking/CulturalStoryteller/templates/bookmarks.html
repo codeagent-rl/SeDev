@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}My Bookmarks{% endblock %}
+
+{% block content %}
+    <h2>My Bookmarked Stories</h2>
+    <p>Here are the stories you've saved, {{ username }}.</p>
+
+    <div class="story-list">
+        {% if bookmarked_stories %}
+            {% for story in bookmarked_stories %}
+                <div class="story-card" style="background-color: #fff; padding: 15px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                    <h3><a href="{{ url_for('story_details', story_id=story.id) }}" style="text-decoration: none; color: #333;">{{ story.title }}</a></h3>
+                    <p><strong>Culture:</strong> {{ story.culture }}</p>
+                    <p><strong>Category:</strong> {{ story.category }}</p>
+                    <p>{{ story.content[:150] }}...</p>
+                    <a href="{{ url_for('story_details', story_id=story.id) }}" class="btn">Read More</a>
+                    <form action="{{ url_for('remove_from_bookmarks', story_id=story.id) }}" method="post" style="display: inline; margin-left: 10px;">
+                        <button type="submit" class="btn" style="background-color: #f44336;">Remove</button>
+                    </form>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>You haven't bookmarked any stories yet. Explore the <a href="{{ url_for('dashboard') }}">Dashboard</a> to find some!</p>
+        {% endif %}
+    </div>
+{% endblock %}

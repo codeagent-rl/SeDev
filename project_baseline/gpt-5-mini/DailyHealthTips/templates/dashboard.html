@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  {% if tip %}
+    <h2>{{ tip.title }}</h2>
+    <div class="meta">Date: {{ tip.date }} | Tip ID: {{ tip.id }}</div>
+    <p class="content">{{ tip.content }}</p>
+
+    <div class="nav-links">
+      {% if prev_idx is not none %}
+        <a class="btn" href="{{ url_for('view_tip', idx=prev_idx) }}">Previous</a>
+      {% endif %}
+      {% if next_idx is not none %}
+        <a class="btn" href="{{ url_for('view_tip', idx=next_idx) }}">Next</a>
+      {% endif %}
+      <a class="btn" href="{{ url_for('archive') }}">View Archive</a>
+      <a class="btn" href="{{ url_for('feedback', tip_id=tip.id) }}">Submit Feedback</a>
+    </div>
+
+    <section class="feedback-section">
+      <h3>Feedback</h3>
+      {% if feedbacks %}
+        <ul class="feedback-list">
+          {% for fb in feedbacks %}
+            <li><strong>{{ fb.username }}</strong> ({{ fb.date }}): {{ fb.comment }}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No feedback yet. Be the first to share your thoughts!</p>
+      {% endif %}
+    </section>
+  {% else %}
+    <h2>No tips available</h2>
+    <p>There are no daily health tips yet. Please check back later.</p>
+  {% endif %}
+</div>
+{% endblock %}

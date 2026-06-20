@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>CharitableGivingPlatform - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Welcome, {{ username }}</h1>
+            <div class="header-actions">
+                <a class="button" href="{{ url_for('logout') }}">Logout</a>
+            </div>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="messages">
+              {% for category, msg in messages %}
+                <div class="flash {{ category }}">{{ msg }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <section>
+            <h2>Available Charities</h2>
+            <div class="charity-list">
+                {% for c in charities %}
+                <div class="charity-card">
+                    <h3>{{ c.name }}</h3>
+                    <p>{{ c.mission }}</p>
+                    <p><strong>Goal:</strong> ${{ "%.2f"|format(c.goal if c.goal else 0) }}</p>
+                    <a class="button" href="{{ url_for('charity_detail', charity_id=c.id) }}">Details</a>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section>
+            <h2>Your Contribution History</h2>
+            {% if donations %}
+                <table class="donation-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Charity</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for d in donations %}
+                        <tr>
+                            <td>{{ d.timestamp }}</td>
+                            <td>{{ d.charity_name }}</td>
+                            <td>${{ "%.2f"|format(d.amount) }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>You have not made any donations yet.</p>
+            {% endif %}
+        </section>
+    </div>
+</body>
+</html>

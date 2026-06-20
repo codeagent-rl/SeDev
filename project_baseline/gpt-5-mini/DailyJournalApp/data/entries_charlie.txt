@@ -1,0 +1,1 @@
+{"id":1700000002001,"title":"Charlie Intro","content":"Hello! I'm Charlie and this is my journal.", "date":"2023-06-10 08:45:00"}

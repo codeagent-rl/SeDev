@@ -1,0 +1,2 @@
+{"username": "alice", "password": "alice123", "email": "alice@example.com"}
+{"username": "bob", "password": "bob456", "email": "bob@example.com"}

@@ -1,0 +1,8 @@
+body {
+  padding-bottom: 40px;
+}
+.text-truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

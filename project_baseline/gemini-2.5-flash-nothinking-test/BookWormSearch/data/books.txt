@@ -1,0 +1,5 @@
+The Hitchhiker's Guide to the Galaxy,Douglas Adams,A comedic science fiction series.
+Pride and Prejudice,Jane Austen,A romantic novel of manners.
+1984,George Orwell,A dystopian social science fiction novel.
+To Kill a Mockingbird,Harper Lee,A novel about the serious issues of rape and racial inequality.
+The Great Gatsby,F. Scott Fitzgerald,A novel exploring themes of decadence, idealism, resistance to change, social upheaval, and excess.

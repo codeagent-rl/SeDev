@@ -1,0 +1,129 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+.container {
+  width: 900px;
+  margin: 20px auto;
+  background: #fff;
+  padding: 20px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.06);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 10px;
+}
+
+.user-info {
+  font-size: 0.9em;
+}
+
+.card {
+  background: #fafafa;
+  padding: 15px;
+  border: 1px solid #eee;
+  margin-top: 15px;
+}
+
+h1, h2, h3 {
+  margin: 5px 0 10px 0;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+input[type="text"], input[type="password"], input[type="number"] {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  box-sizing: border-box;
+}
+
+button, .btn {
+  display: inline-block;
+  background: #2f8fef;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  margin-top: 10px;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.btn {
+  background: #2f8fef;
+}
+
+.charity-list {
+  list-style: none;
+  padding: 0;
+}
+
+.charity-list li {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.charity-name {
+  font-weight: bold;
+}
+
+.charity-actions {
+  margin-top: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+table th, table td {
+  border: 1px solid #e0e0e0;
+  padding: 6px;
+  text-align: left;
+  font-size: 0.95em;
+}
+
+footer {
+  margin-top: 20px;
+  font-size: 0.85em;
+  color: #777;
+  text-align: center;
+}
+
+.flashes {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+
+.flash {
+  padding: 8px;
+  border-radius: 3px;
+  margin-bottom: 6px;
+}
+
+.flash.error {
+  background: #ffe7e7;
+  color: #a33;
+  border: 1px solid #f1c0c0;
+}
+
+.flash.info {
+  background: #e7f3ff;
+  color: #135;
+  border: 1px solid #c8e0ff;
+}

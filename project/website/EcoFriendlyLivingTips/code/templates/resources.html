@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}External Resources{% endblock %}
+
+{% block content %}
+    <h2>External Resources</h2>
+    <p><a href="{{ url_for('add_resource') }}">Add a New Resource</a></p>
+
+    {% if resources %}
+        {% for resource in resources %}
+            <div class="resource-item">
+                <h3><a href="{{ resource.url }}" target="_blank">{{ resource.title }}</a></h3>
+                <p class="resource-meta">Added by {{ resource.author_username }} on {{ resource.date }}</p>
+                <p>{{ resource.description }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No external resources available yet. Be the first to add one!</p>
+    {% endif %}
+    <a href="{{ url_for('home') }}" class="back-link">Back to Home</a>
+{% endblock %}

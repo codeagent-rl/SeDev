@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block title %}Tips Archive{% endblock %}
+{% block content %}
+    <h2>Tips Archive</h2>
+    {% if tips %}
+        <div class="archive-list">
+            {% for tip in tips|reverse %} {# Display newest first #}
+                <div class="tip-entry">
+                    <strong>{{ tip.date.strftime('%Y-%m-%d') }}:</strong> {{ tip.tip }}
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No historical health tips available yet.</p>
+    {% endif %}
+{% endblock %}

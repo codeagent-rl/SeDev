@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<h2>Welcome to EcoFriendlyLivingTips!</h2>
+<p>Your guide to adopting a more environmentally friendly lifestyle.</p>
+
+<h3>What is Eco-Friendly Living?</h3>
+<p>Eco-friendly living, also known as sustainable living, involves reducing your environmental impact by making conscious choices in your daily life. It's about minimizing waste, conserving resources, supporting sustainable products, and advocating for a healthier planet.</p>
+
+<h3>Why is it Important?</h3>
+<p>Our planet faces numerous environmental challenges, including climate change, pollution, and resource depletion. By embracing an eco-friendly lifestyle, we contribute to:</p>
+<ul>
+    <li>Reducing our carbon footprint</li>
+    <li>Conserving natural resources</li>
+    <li>Minimizing waste and pollution</li>
+    <li>Protecting biodiversity</li>
+    <li>Promoting a healthier future for generations to come</li>
+</ul>
+
+<h3>Key Features:</h3>
+<ul>
+    <li><a href="{{ url_for('tips') }}"><strong>Eco-Friendly Tips:</strong></a> Discover actionable advice and share your own insights.</li>
+    <li><a href="{{ url_for('resources') }}"><strong>External Resources:</strong></a> Find helpful websites, organizations, and tools.</li>
+    <li><a href="{{ url_for('forum') }}"><strong>Community Forum:</strong></a> Connect with like-minded individuals, ask questions, and share experiences.</li>
+    <li><a href="{{ url_for('profile') }}"><strong>Profile Management:</strong></a> Update your personal information and track your contributions.</li>
+</ul>
+
+<p>Join us on the journey towards a greener, more sustainable future!</p>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Eco-Tips{% endblock %}
+
+{% block content %}
+    <h2>Eco-Friendly Living Tips</h2>
+    <p><a href="{{ url_for('submit_tip') }}">Share a New Eco-Tip</a></p>
+
+    {% if tips %}
+        {% for tip in tips %}
+            <div class="tip-item">
+                <h3>{{ tip.title }}</h3>
+                <p class="tip-meta">By {{ tip.author_username }} on {{ tip.date }}</p>
+                <p>{{ tip.content }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No eco-tips available yet. Be the first to share one!</p>
+    {% endif %}
+    <a href="{{ url_for('home') }}" class="back-link">Back to Home</a>
+{% endblock %}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reading List - BookWorm Search</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background-color: #f4f4f4; }
+        .header { background-color: #333; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .header h1 { margin: 0; font-size: 24px; }
+        .header nav a { color: white; text-decoration: none; margin-left: 20px; padding: 8px 12px; border-radius: 4px; }
+        .header nav a:hover { background-color: #555; }
+        .container { max-width: 800px; margin: 20px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h2 { color: #007bff; margin-top: 0; }
+        .reading-list { list-style: none; padding: 0; }
+        .reading-list li { background-color: #f9f9f9; border: 1px solid #eee; border-radius: 5px; margin-bottom: 10px; padding: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .reading-list li strong { color: #333; font-size: 1.1em; }
+        .reading-list li span { color: #666; font-style: italic; }
+        .no-books { text-align: center; color: #666; font-style: italic; }
+        .back-link { display: block; margin-top: 20px; text-align: center; color: #007bff; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>BookWorm Search</h1>
+        <nav>
+            <a href="/dashboard">Back to Dashboard</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </div>
+    <div class="container">
+        <h2>My Reading List for {{ username }}</h2>
+        <ul class="reading-list">
+            {% if reading_list %}
+                {% for book in reading_list %}
+                    <li>
+                        <div>
+                            <strong>{{ book.get_title() }}</strong>
+                            <span>by {{ book.get_author() }}</span>
+                        </div>
+                    </li>
+                {% endfor %}
+            {% else %}
+                <p class="no-books">Your reading list is empty.</p>
+            {% endif %}
+        </ul>
+        <a href="/dashboard" class="back-link">Back to Dashboard</a>
+    </div>
+</body>
+</html>

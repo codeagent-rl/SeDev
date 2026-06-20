@@ -1,0 +1,2 @@
+{"id": "a1b2c3d4-e5f6-0000-0000-000000000001", "username": "alice", "title": "Alice's First Adventure", "content": "Once upon a time, Alice discovered a magical garden...", "timestamp": "2024-01-01T00:00:00"}
+{"id": "b1c2d3e4-f5g6-0000-0000-000000000002", "username": "bob", "title": "Bob's Short Tale", "content": "Bob wrote a short tale about a wandering traveler.", "timestamp": "2024-01-02T00:00:00"}
