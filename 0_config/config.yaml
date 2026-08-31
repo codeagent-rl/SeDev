@@ -8,18 +8,18 @@ llm_3_5:
 
 llm_4o:
   api_type: "openai"
-  base_url: "https://api.chatanywhere.tech"
-  api_key: "sk-QR6xSQNpbEeubnvgMVpN34vwId51Mj7FoL97PE0pQSNUJS1b"
-  model: "gemini-2.5-flash-nothinking"
+  base_url: ""
+  api_key: ""
+  model: ""
   temperature: 0.2
   sampling_temperature: 0.4
   # gemini-2.5-flash
 
 llm_4o_t3:
   api_type: "openai"
-  base_url: "https://api.chatanywhere.tech"
-  api_key: "sk-QR6xSQNpbEeubnvgMVpN34vwId51Mj7FoL97PE0pQSNUJS1b"
-  model: "gemini-2.5-flash-nothinking"
+  base_url: ""
+  api_key: ""
+  model: ""
   temperature: 0.3
 
 tavily:
